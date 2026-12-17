@@ -1,0 +1,12 @@
+[package]
+name = "photon-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic DiaSMP state reconstructor, Eval Bar, grader, and coaching card engine"
+
+[dependencies]
+photon-schema = { path = "../photon-schema" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

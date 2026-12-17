@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "brand": "PhotonAnalysis",
+    "default_theme": "dark",
+    "source_color_hex": "#4F8BFF",
+    "spec_version": "2025",
+    "variant": "EXPRESSIVE"
+  },
+  "palette": {
+    "dark": {
+      "surface": "#0B0E14",
+      "surface_dim": "#0B0E14",
+      "surface_bright": "#2B313E",
+      "surface_container_lowest": "#07090E",
+      "surface_container_low": "#121620",
+      "surface_container": "#171C28",
+      "surface_container_high": "#212736",
+      "surface_container_highest": "#2B3244",
+      "on_surface": "#E3E8F4",
+      "on_surface_variant": "#A9B4C9",
+      "outline": "#748099",
+      "outline_variant": "#3E475B",
+      "primary": "#9EC0FF",
+      "on_primary": "#002B66",
+      "primary_container": "#1B468F",
+      "on_primary_container": "#D6E3FF",
+      "secondary": "#7CE4D8",
+      "on_secondary": "#003731",
+      "secondary_container": "#114F48",
+      "on_secondary_container": "#A7F3EA",
+      "tertiary": "#E5B4FF",
+      "on_tertiary": "#47116B",
+      "tertiary_container": "#612A84",
+      "on_tertiary_container": "#F5D9FF",
+      "error": "#FFB4AB",
+      "on_error": "#690005",
+      "error_container": "#93000A",
+      "on_error_container": "#FFDAD6"
+    },
+    "light": {
+      "surface": "#F7F9FF",
+      "surface_dim": "#D6DCE9",
+      "surface_bright": "#F7F9FF",
+      "surface_container_lowest": "#FFFFFF",
+      "surface_container_low": "#F0F4FC",
+      "surface_container": "#E9EEF8",
+      "surface_container_high": "#E2E8F4",
+      "surface_container_highest": "#DCE2EF",
+      "on_surface": "#181C24",
+      "on_surface_variant": "#434A59",
+      "outline": "#737B8C",
+      "outline_variant": "#C3CBDC",
+      "primary": "#265BB8",
+      "on_primary": "#FFFFFF",
+      "primary_container": "#D6E3FF",
+      "on_primary_container": "#001B47",
+      "secondary": "#006A60",
+      "on_secondary": "#FFFFFF",
+      "secondary_container": "#9CF2E5",
+      "on_secondary_container": "#00201C",
+      "tertiary": "#7A3FA0",
+      "on_tertiary": "#FFFFFF",
+      "tertiary_container": "#F5D9FF",
+      "on_tertiary_container": "#2E004D",
+      "error": "#BA1A1A",
+      "on_error": "#FFFFFF",
+      "error_container": "#FFDAD6",
+      "on_error_container": "#410002"
+    },
+    "dark_argb": {
+      "surface": "0xFF0B0E14",
+      "surface_dim": "0xFF0B0E14",
+      "surface_bright": "0xFF2B313E",
+      "surface_container_lowest": "0xFF07090E",
+      "surface_container_low": "0xFF121620",
+      "surface_container": "0xFF171C28",
+      "surface_container_high": "0xFF212736",
+      "surface_container_highest": "0xFF2B3244",
+      "on_surface": "0xFFE3E8F4",
+      "on_surface_variant": "0xFFA9B4C9",
+      "outline": "0xFF748099",
+      "outline_variant": "0xFF3E475B",
+      "primary": "0xFF9EC0FF",
+      "on_primary": "0xFF002B66",
+      "primary_container": "0xFF1B468F",
+      "on_primary_container": "0xFFD6E3FF",
+      "secondary": "0xFF7CE4D8",
+      "on_secondary": "0xFF003731",
+      "secondary_container": "0xFF114F48",
+      "on_secondary_container": "0xFFA7F3EA",
+      "tertiary": "0xFFE5B4FF",
+      "on_tertiary": "0xFF47116B",
+      "tertiary_container": "0xFF612A84",
+      "on_tertiary_container": "0xFFF5D9FF",
+      "error": "0xFFFFB4AB",
+      "on_error": "0xFF690005",
+      "error_container": "0xFF93000A",
+      "on_error_container": "0xFFFFDAD6"
+    }
+  },
+  "eval_bar": {
+    "subject_advantage": {
+      "hex": "#38BDF8",
+      "argb": "0xFF38BDF8"
+    },
+    "opponent_advantage": {
+      "hex": "#F87171",
+      "argb": "0xFFF87171"
+    },
+    "even_balance": {
+      "hex": "#94A3B8",
+      "argb": "0xFF94A3B8"
+    },
+    "turning_point_marker": {
+      "hex": "#FBBF24",
+      "argb": "0xFFFBBF24"
+    }
+  },
+  "move_grades": {
+    "BRILLIANT": {
+      "label": "Brilliant",
+      "glyph": "!!",
+      "accent": "#22D3EE",
+      "container": "#0E3A47",
+      "on_container": "#CFFAFE",
+      "argb_accent": "0xFF22D3EE",
+      "argb_container": "0xFF0E3A47",
+      "argb_on_container": "0xFFCFFAFE"
+    },
+    "GREAT": {
+      "label": "Great",
+      "glyph": "!",
+      "accent": "#60A5FA",
+      "container": "#17355E",
+      "on_container": "#DBEAFE",
+      "argb_accent": "0xFF60A5FA",
+      "argb_container": "0xFF17355E",
+      "argb_on_container": "0xFFDBEAFE"
+    },
+    "BEST": {
+      "label": "Best",
+      "glyph": "★",
+      "accent": "#4ADE80",
+      "container": "#144329",
+      "on_container": "#DCFCE7",
+      "argb_accent": "0xFF4ADE80",
+      "argb_container": "0xFF144329",
+      "argb_on_container": "0xFFDCFCE7"
+    },
+    "GOOD": {
+      "label": "Good",
+      "glyph": "✓",
+      "accent": "#A3E635",
+      "container": "#2D4715",
+      "on_container": "#ECFCCB",
+      "argb_accent": "0xFFA3E635",
+      "argb_container": "0xFF2D4715",
+      "argb_on_container": "0xFFECFCCB"
+    },
+    "INACCURACY": {
+      "label": "Inaccuracy",
+      "glyph": "?!",
+      "accent": "#FACC15",
+      "container": "#4A3C0B",
+      "on_container": "#FEF9C3",
+      "argb_accent": "0xFFFACC15",
+      "argb_container": "0xFF4A3C0B",
+      "argb_on_container": "0xFFFEF9C3"
+    },
+    "MISTAKE": {
+      "label": "Mistake",
+      "glyph": "?",
+      "accent": "#FB923C",
+      "container": "#54290D",
+      "on_container": "#FFEDD5",
+      "argb_accent": "0xFFFB923C",
+      "argb_container": "0xFF54290D",
+      "argb_on_container": "0xFFFFEDD5"
+    },
+    "BLUNDER": {
+      "label": "Blunder",
+      "glyph": "??",
+      "accent": "#F87171",
+      "container": "#5B141A",
+      "on_container": "#FEE2E2",
+      "argb_accent": "0xFFF87171",
+      "argb_container": "0xFF5B141A",
+      "argb_on_container": "0xFFFEE2E2"
+    }
+  },
+  "diasmp_resources": {
+    "hp": {
+      "hex": "#EF4444",
+      "argb": "0xFFEF4444"
+    },
+    "absorption": {
+      "hex": "#FACC15",
+      "argb": "0xFFFACC15"
+    },
+    "armor_ok": {
+      "hex": "#38BDF8",
+      "argb": "0xFF38BDF8"
+    },
+    "armor_warn": {
+      "hex": "#FB923C",
+      "argb": "0xFFFB923C"
+    },
+    "armor_break": {
+      "hex": "#F43F5E",
+      "argb": "0xFFF43F5E"
+    },
+    "gapple": {
+      "hex": "#FBBF24",
+      "argb": "0xFFFBBF24"
+    },
+    "xp_bottle": {
+      "hex": "#84CC16",
+      "argb": "0xFF84CC16"
+    },
+    "pearl": {
+      "hex": "#2DD4BF",
+      "argb": "0xFF2DD4BF"
+    },
+    "cobweb": {
+      "hex": "#CBD5E1",
+      "argb": "0xFFCBD5E1"
+    },
+    "totem": {
+      "hex": "#FDE047",
+      "argb": "0xFFFDE047"
+    }
+  },
+  "shape": {
+    "none_px": 0,
+    "xs_px": 4,
+    "sm_px": 8,
+    "md_px": 14,
+    "lg_px": 20,
+    "xl_px": 28,
+    "pill_px": 9999,
+    "timeline_morph": {
+      "resting_px": 12,
+      "active_px": 9999
+    }
+  },
+  "typography": {
+    "accuracy_hero": {
+      "font_family": "Google Sans Flex",
+      "size_px": 48,
+      "line_height_px": 54,
+      "weight": 700,
+      "tracking": "-0.02em"
+    },
+    "eval_callout": {
+      "font_family": "Google Sans Flex",
+      "size_px": 28,
+      "line_height_px": 34,
+      "weight": 650,
+      "tracking": "-0.015em"
+    },
+    "timestamp_mono": {
+      "font_family": "JetBrains Mono",
+      "size_px": 13,
+      "line_height_px": 18,
+      "weight": 500,
+      "tracking": "0.02em"
+    },
+    "card_title": {
+      "font_family": "Google Sans Flex",
+      "size_px": 18,
+      "line_height_px": 24,
+      "weight": 600,
+      "tracking": "-0.005em"
+    },
+    "body": {
+      "font_family": "Google Sans Flex",
+      "size_px": 14,
+      "line_height_px": 20,
+      "weight": 425,
+      "tracking": "0em"
+    },
+    "label": {
+      "font_family": "Google Sans Flex",
+      "size_px": 12,
+      "line_height_px": 16,
+      "weight": 600,
+      "tracking": "0.03em"
+    }
+  },
+  "motion": {
+    "expressive_fast_spatial": {
+      "stiffness": 800,
+      "damping_ratio": 0.6,
+      "approx_duration_ms": 350,
+      "reduced_motion_ms": 0
+    },
+    "expressive_default_spatial": {
+      "stiffness": 500,
+      "damping_ratio": 0.65,
+      "approx_duration_ms": 500,
+      "reduced_motion_ms": 0
+    },
+    "expressive_slow_spatial": {
+      "stiffness": 300,
+      "damping_ratio": 0.7,
+      "approx_duration_ms": 650,
+      "reduced_motion_ms": 0
+    },
+    "expressive_fast_effects": {
+      "stiffness": 3800,
+      "damping_ratio": 1.0,
+      "approx_duration_ms": 150,
+      "reduced_motion_ms": 0
+    },
+    "expressive_default_effects": {
+      "stiffness": 1600,
+      "damping_ratio": 1.0,
+      "approx_duration_ms": 200,
+      "reduced_motion_ms": 0
+    }
+  }
+}

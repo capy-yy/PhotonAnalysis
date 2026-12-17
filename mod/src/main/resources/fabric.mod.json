@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "photonanalysis",
+  "version": "${version}",
+  "name": "PhotonAnalysis",
+  "description": "Chess.com-style post-match PvP Game Review and DiaSMP combat analytics (strictly passive, zero live combat HUD).",
+  "authors": [
+    "PhotonAnalysis Contributors"
+  ],
+  "contact": {
+    "sources": "https://github.com/capy-yy/PhotonAnalysis"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.photonanalysis.platform.fabric.PhotonAnalysisFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

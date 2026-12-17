@@ -1,0 +1,11 @@
+[package]
+name = "photon-replay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Offline .mcpr and Flashback replay ingestion into canonical .fight format"
+
+[dependencies]
+photon-schema = { path = "../photon-schema" }
+serde_json.workspace = true
+thiserror.workspace = true

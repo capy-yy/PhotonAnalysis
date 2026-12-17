@@ -1,0 +1,13 @@
+[package]
+name = "photon-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local CLI for validating fight recordings, running analysis, and emitting JSON schemas"
+
+[dependencies]
+clap.workspace = true
+photon-core = { path = "../photon-core" }
+photon-schema = { path = "../photon-schema" }
+schemars.workspace = true
+serde_json.workspace = true

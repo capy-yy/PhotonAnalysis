@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://photonanalysis.dev/schemas/v1/fight.schema.json",
+  "title": "PhotonAnalysis Canonical Fight Recording (v1.0.0)",
+  "description": "Versioned, epistemically honest canonical fight recording for live mod capture and offline replay ingestion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fight_id",
+    "metadata",
+    "participants",
+    "outcome",
+    "events",
+    "snapshots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "fight_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "$ref": "#/$defs/FightMetadata"
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/Participant"
+      }
+    },
+    "outcome": {
+      "$ref": "#/$defs/FightOutcome"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CombatEvent"
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StateSnapshot"
+      }
+    }
+  },
+  "$defs": {
+    "EpistemicFloat": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "number" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "EpistemicInt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "integer" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "EpistemicBool": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "boolean" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "Position3D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dx", "dy", "dz"],
+      "properties": {
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "dz": { "type": "number" }
+      }
+    },
+    "EpistemicPosition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "$ref": "#/$defs/Position3D" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "$ref": "#/$defs/Position3D" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "GameMode": {
+      "type": "string",
+      "enum": ["diasmp", "generic_combat", "spear_mace", "nethpot", "sword"]
+    },
+    "RecordingSource": {
+      "type": "string",
+      "enum": ["mod_capture", "replay_mod_mcpr", "flashback", "synthetic_fixture"]
+    },
+    "ModLoader": {
+      "type": "string",
+      "enum": ["fabric", "neoforge", "vanilla", "unknown"]
+    },
+    "TierBracket": {
+      "type": "string",
+      "enum": [
+        "HT1",
+        "LT1",
+        "HT2",
+        "LT2",
+        "HT3",
+        "LT3",
+        "HT4",
+        "LT4",
+        "HT5",
+        "LT5",
+        "UNRANKED",
+        "UNAVAILABLE"
+      ]
+    },
+    "FightMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "source",
+        "minecraft_version",
+        "protocol_version",
+        "loader",
+        "duration_ms",
+        "deidentified",
+        "origin_rebased"
+      ],
+      "properties": {
+        "mode": { "$ref": "#/$defs/GameMode" },
+        "source": { "$ref": "#/$defs/RecordingSource" },
+        "minecraft_version": { "type": "string", "minLength": 1 },
+        "protocol_version": { "type": "integer", "minimum": 0 },
+        "loader": { "$ref": "#/$defs/ModLoader" },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "deidentified": { "type": "boolean" },
+        "origin_rebased": { "type": "boolean" },
+        "recorded_month_utc": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        }
+      }
+    },
+    "ParticipantState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hp",
+        "absorption",
+        "helmet_durability_pct",
+        "chestplate_durability_pct",
+        "leggings_durability_pct",
+        "boots_durability_pct",
+        "gapples",
+        "xp_bottles",
+        "pearls",
+        "cobwebs",
+        "totems"
+      ],
+      "properties": {
+        "hp": { "$ref": "#/$defs/EpistemicFloat" },
+        "absorption": { "$ref": "#/$defs/EpistemicFloat" },
+        "helmet_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "chestplate_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "leggings_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "boots_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "gapples": { "$ref": "#/$defs/EpistemicInt" },
+        "xp_bottles": { "$ref": "#/$defs/EpistemicInt" },
+        "pearls": { "$ref": "#/$defs/EpistemicInt" },
+        "cobwebs": { "$ref": "#/$defs/EpistemicInt" },
+        "totems": { "$ref": "#/$defs/EpistemicInt" }
+      }
+    },
+    "Participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "tier_bracket", "initial_state"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "enum": ["subject", "opponent"] },
+        "tier_bracket": { "$ref": "#/$defs/TierBracket" },
+        "initial_state": { "$ref": "#/$defs/ParticipantState" }
+      }
+    },
+    "FightOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["winner_id", "reason", "end_t_ms"],
+      "properties": {
+        "winner_id": { "type": ["string", "null"] },
+        "reason": {
+          "type": "string",
+          "enum": ["kill", "disconnect", "pearl_escape", "timeout", "unknown"]
+        },
+        "end_t_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "EventType": {
+      "type": "string",
+      "enum": [
+        "ATTACK",
+        "HIT_CONFIRMED",
+        "KNOCKBACK",
+        "DAMAGE_TAKEN",
+        "SPRINT_RESET",
+        "CRIT_HIT",
+        "SHIELD_RAISE",
+        "SHIELD_DISABLE",
+        "REPOSITION",
+        "GAPPLE_EAT_START",
+        "GAPPLE_EAT_COMPLETE",
+        "GAPPLE_CANCEL",
+        "XP_BOTTLE_THROW",
+        "ARMOR_DURABILITY_SNAPSHOT",
+        "ARMOR_LOW_WARNING",
+        "ARMOR_BREAK",
+        "PEARL_THROW",
+        "PEARL_LAND",
+        "PEARL_COOLDOWN",
+        "COBWEB_PLACE",
+        "COBWEB_TRAPPED",
+        "COBWEB_ESCAPE",
+        "TOTEM_POP",
+        "RE_TOTEM_DELAY"
+      ]
+    },
+    "CombatEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "t_ms", "actor_id", "type", "details"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "actor_id": { "type": "string", "minLength": 1 },
+        "target_id": { "type": ["string", "null"] },
+        "pos": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicPosition" },
+            { "type": "null" }
+          ]
+        },
+        "type": { "$ref": "#/$defs/EventType" },
+        "details": { "type": "object" }
+      }
+    },
+    "ParticipantSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participant_id",
+        "hp",
+        "absorption",
+        "helmet_durability_pct",
+        "chestplate_durability_pct",
+        "leggings_durability_pct",
+        "boots_durability_pct",
+        "gapples",
+        "xp_bottles",
+        "pearls",
+        "cobwebs",
+        "totems",
+        "in_cobweb",
+        "distance_to_opponent_blocks"
+      ],
+      "properties": {
+        "participant_id": { "type": "string", "minLength": 1 },
+        "hp": { "$ref": "#/$defs/EpistemicFloat" },
+        "absorption": { "$ref": "#/$defs/EpistemicFloat" },
+        "helmet_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "chestplate_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "leggings_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "boots_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "gapples": { "$ref": "#/$defs/EpistemicInt" },
+        "xp_bottles": { "$ref": "#/$defs/EpistemicInt" },
+        "pearls": { "$ref": "#/$defs/EpistemicInt" },
+        "cobwebs": { "$ref": "#/$defs/EpistemicInt" },
+        "totems": { "$ref": "#/$defs/EpistemicInt" },
+        "in_cobweb": { "$ref": "#/$defs/EpistemicBool" },
+        "distance_to_opponent_blocks": { "$ref": "#/$defs/EpistemicFloat" }
+      }
+    },
+    "StateSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "participants"],
+      "properties": {
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "participants": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/ParticipantSnapshot" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[project]
+name = "photon-analytics"
+version = "0.1.0"
+description = "Dataset validation, DiaSMP stats, Eval Bar calibration, and locked ML workspace for PhotonAnalysis"
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.23.0",
+]
+
+[project.scripts]
+photon-validate = "photon_analytics.validate:main"
+photon-stats = "photon_analytics.stats:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photon_analytics"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

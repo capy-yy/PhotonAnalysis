@@ -1,0 +1,19 @@
+[package]
+name = "photon-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WebAssembly bindings for PhotonAnalysis deterministic core and replay ingestion"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+photon-core = { path = "../photon-core" }
+photon-replay = { path = "../photon-replay" }
+photon-schema = { path = "../photon-schema" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

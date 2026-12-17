@@ -1,0 +1,133 @@
+@import "m3-svelte/etc/styles.css";
+@import "m3-svelte/etc/recommended-styles.css";
+@import "@fontsource-variable/google-sans-flex/opsz.css";
+
+@function --m3-density(--size) {
+  result: var(--size);
+}
+
+:root {
+  color-scheme: dark light;
+}
+
+@layer tokens {
+  :root {
+    /* Synced with docs/design-tokens.json (dark-first MD3E HCT scheme) */
+    --m3c-surface: light-dark(#f7f9ff, #0b0e14);
+    --m3c-surface-dim: light-dark(#d6dce9, #0b0e14);
+    --m3c-surface-bright: light-dark(#f7f9ff, #2b313e);
+    --m3c-surface-container-lowest: light-dark(#ffffff, #07090e);
+    --m3c-surface-container-low: light-dark(#f0f4fc, #121620);
+    --m3c-surface-container: light-dark(#e9eef8, #171c28);
+    --m3c-surface-container-high: light-dark(#e2e8f4, #212736);
+    --m3c-surface-container-highest: light-dark(#dce2ef, #2b3244);
+    --m3c-on-surface: light-dark(#181c24, #e3e8f4);
+    --m3c-on-surface-variant: light-dark(#434a59, #a9b4c9);
+    --m3c-outline: light-dark(#737b8c, #748099);
+    --m3c-outline-variant: light-dark(#c3cbdc, #3e475b);
+    --m3c-inverse-surface: light-dark(#050e20, #faf8ff);
+    --m3c-inverse-on-surface: light-dark(#949cb5, #4f5565);
+
+    --m3c-primary: light-dark(#265bb8, #9ec0ff);
+    --m3c-primary-dim: light-dark(#1f4da0, #88b0ff);
+    --m3c-on-primary: light-dark(#ffffff, #002b66);
+    --m3c-primary-container: light-dark(#d6e3ff, #1b468f);
+    --m3c-on-primary-container: light-dark(#001b47, #d6e3ff);
+    --m3c-primary-fixed: light-dark(#d6e3ff, #9ec0ff);
+    --m3c-primary-fixed-dim: light-dark(#aec9ff, #88b0ff);
+    --m3c-on-primary-fixed: light-dark(#001b47, #002b66);
+    --m3c-on-primary-fixed-variant: light-dark(#14428d, #1b468f);
+    --m3c-inverse-primary: light-dark(#86aafc, #475e92);
+
+    --m3c-secondary: light-dark(#006a60, #7ce4d8);
+    --m3c-secondary-dim: light-dark(#00584f, #63cfc3);
+    --m3c-on-secondary: light-dark(#ffffff, #003731);
+    --m3c-secondary-container: light-dark(#9cf2e5, #114f48);
+    --m3c-on-secondary-container: light-dark(#00201c, #a7f3ea);
+    --m3c-secondary-fixed: light-dark(#9cf2e5, #7ce4d8);
+    --m3c-secondary-fixed-dim: light-dark(#7edfd1, #63cfc3);
+    --m3c-on-secondary-fixed: light-dark(#00201c, #003731);
+    --m3c-on-secondary-fixed-variant: light-dark(#005048, #114f48);
+
+    --m3c-tertiary: light-dark(#7a3fa0, #e5b4ff);
+    --m3c-tertiary-dim: light-dark(#643086, #d49af7);
+    --m3c-on-tertiary: light-dark(#ffffff, #47116b);
+    --m3c-tertiary-container: light-dark(#f5d9ff, #612a84);
+    --m3c-on-tertiary-container: light-dark(#2e004d, #f5d9FF);
+    --m3c-tertiary-fixed: light-dark(#f5d9ff, #e5b4ff);
+    --m3c-tertiary-fixed-dim: light-dark(#e5b4ff, #d49af7);
+    --m3c-on-tertiary-fixed: light-dark(#2e004d, #47116b);
+    --m3c-on-tertiary-fixed-variant: light-dark(#612a84, #612a84);
+
+    --m3c-error: light-dark(#ba1a1a, #ffb4ab);
+    --m3c-error-dim: light-dark(#93000a, #e27870);
+    --m3c-on-error: light-dark(#ffffff, #690005);
+    --m3c-error-container: light-dark(#ffdad6, #93000a);
+    --m3c-on-error-container: light-dark(#410002, #ffdad6);
+
+    --m3c-shadow: #000000;
+    --m3c-scrim: #000000;
+    --m3c-on-on-primary: light-dark(#265bb8, #9ec0ff);
+    --m3c-primary-container-subtle: light-dark(#e1ebff, #112447);
+    --m3c-on-primary-container-subtle: light-dark(#153e84, #b7d0ff);
+    --m3c-secondary-container-subtle: light-dark(#c6f8ef, #0d2b28);
+    --m3c-on-secondary-container-subtle: light-dark(#004f47, #9ae9df);
+    --m3c-tertiary-container-subtle: light-dark(#f8e4ff, #321647);
+    --m3c-on-tertiary-container-subtle: light-dark(#562476, #ecc8ff);
+    --m3c-error-container-subtle: light-dark(#ffe5e2, #4d0d11);
+    --m3c-on-error-container-subtle: light-dark(#8b1518, #ffc7c1);
+
+    /* PhotonAnalysis Eval Bar & Move-Grade semantic roles */
+    --pa-eval-subject: #38bdf8;
+    --pa-eval-opponent: #f87171;
+    --pa-eval-even: #94a3b8;
+    --pa-eval-turning-point: #fbbf24;
+
+    --pa-grade-brilliant: #22d3ee;
+    --pa-grade-great: #60a5fa;
+    --pa-grade-best: #4ade80;
+    --pa-grade-good: #a3e635;
+    --pa-grade-inaccuracy: #facc15;
+    --pa-grade-mistake: #fb923c;
+    --pa-grade-blunder: #f87171;
+  }
+}
+
+:root {
+  @apply --m3-body-large;
+  background-color: var(--m3c-surface);
+  color: var(--m3c-on-surface);
+  min-height: 100%;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 15% -10%, color-mix(in srgb, var(--m3c-primary) 14%, transparent), transparent 70%),
+    radial-gradient(900px 460px at 90% 0%, color-mix(in srgb, var(--m3c-secondary) 11%, transparent), transparent 70%),
+    var(--m3c-surface);
+}
+
+.mono {
+  font-family: ui-monospace, "JetBrains Mono", "Google Sans Code", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

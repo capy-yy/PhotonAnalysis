@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://photonanalysis.dev/schemas/v1/analysis.schema.json",
+  "title": "PhotonAnalysis Fight Analysis Output (v1.0.0)",
+  "description": "Deterministic Game Review analysis output shared across Rust core, WebAssembly hub, Minecraft mod, and Python analytics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fight_id",
+    "engine_version",
+    "mode",
+    "mode_capabilities",
+    "summary",
+    "eval_series",
+    "graded_exchanges",
+    "turning_points",
+    "coaching_cards",
+    "resource_timeline"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "fight_id": { "type": "string", "minLength": 1 },
+    "engine_version": { "type": "string", "minLength": 1 },
+    "mode": {
+      "type": "string",
+      "enum": ["diasmp", "generic_combat", "spear_mace", "nethpot", "sword"]
+    },
+    "mode_capabilities": { "$ref": "#/$defs/ModeCapabilities" },
+    "summary": { "$ref": "#/$defs/AnalysisSummary" },
+    "eval_series": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EvalPoint" }
+    },
+    "graded_exchanges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/GradedExchange" }
+    },
+    "turning_points": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/TurningPoint" }
+    },
+    "coaching_cards": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CoachingCard" }
+    },
+    "resource_timeline": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ResourcePoint" }
+    }
+  },
+  "$defs": {
+    "EpistemicFloat": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "number" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "EpistemicInt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "integer" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "EpistemicAny": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": ["number", "string", "boolean"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": ["number", "string", "boolean"] },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "CapabilityLevel": {
+      "type": "string",
+      "enum": ["FULL", "CORE_ONLY", "COMING_SOON"]
+    },
+    "ModeCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fight_review",
+        "eval_bar",
+        "diasmp_resources",
+        "coaching_cards",
+        "tier_tagging"
+      ],
+      "properties": {
+        "fight_review": { "$ref": "#/$defs/CapabilityLevel" },
+        "eval_bar": { "$ref": "#/$defs/CapabilityLevel" },
+        "diasmp_resources": { "$ref": "#/$defs/CapabilityLevel" },
+        "coaching_cards": { "$ref": "#/$defs/CapabilityLevel" },
+        "tier_tagging": { "$ref": "#/$defs/CapabilityLevel" }
+      }
+    },
+    "GradeCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brilliant",
+        "great",
+        "best",
+        "good",
+        "inaccuracy",
+        "mistake",
+        "blunder"
+      ],
+      "properties": {
+        "brilliant": { "type": "integer", "minimum": 0 },
+        "great": { "type": "integer", "minimum": 0 },
+        "best": { "type": "integer", "minimum": 0 },
+        "good": { "type": "integer", "minimum": 0 },
+        "inaccuracy": { "type": "integer", "minimum": 0 },
+        "mistake": { "type": "integer", "minimum": 0 },
+        "blunder": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "DataCompleteness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measured_fields", "estimated_fields", "unavailable_fields"],
+      "properties": {
+        "measured_fields": { "type": "integer", "minimum": 0 },
+        "estimated_fields": { "type": "integer", "minimum": 0 },
+        "unavailable_fields": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "AnalysisSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject_id",
+        "accuracy_score",
+        "grade_counts",
+        "peak_win_prob",
+        "min_win_prob",
+        "final_win_prob",
+        "turning_point_count",
+        "data_completeness"
+      ],
+      "properties": {
+        "subject_id": { "type": "string", "minLength": 1 },
+        "accuracy_score": { "$ref": "#/$defs/EpistemicFloat" },
+        "grade_counts": { "$ref": "#/$defs/GradeCounts" },
+        "peak_win_prob": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "min_win_prob": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "final_win_prob": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "turning_point_count": { "type": "integer", "minimum": 0 },
+        "data_completeness": { "$ref": "#/$defs/DataCompleteness" }
+      }
+    },
+    "EvalComponents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hp_absorption",
+        "armor_durability",
+        "diasmp_resources",
+        "positioning_momentum",
+        "cobweb_control"
+      ],
+      "properties": {
+        "hp_absorption": { "type": "number" },
+        "armor_durability": { "type": "number" },
+        "diasmp_resources": { "type": "number" },
+        "positioning_momentum": { "type": "number" },
+        "cobweb_control": { "type": "number" }
+      }
+    },
+    "EvalPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t_ms",
+        "win_probability",
+        "eval_cp_equiv",
+        "delta_from_prev",
+        "confidence",
+        "components"
+      ],
+      "properties": {
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "win_probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "eval_cp_equiv": { "type": "number" },
+        "delta_from_prev": { "type": "number" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "components": { "$ref": "#/$defs/EvalComponents" }
+      }
+    },
+    "MoveGrade": {
+      "type": "string",
+      "enum": [
+        "BRILLIANT",
+        "GREAT",
+        "BEST",
+        "GOOD",
+        "INACCURACY",
+        "MISTAKE",
+        "BLUNDER"
+      ]
+    },
+    "GradedExchange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "t_ms",
+        "end_t_ms",
+        "actor_id",
+        "grade",
+        "win_prob_before",
+        "win_prob_after",
+        "win_prob_delta",
+        "event_seqs",
+        "category",
+        "headline"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "end_t_ms": { "type": "integer", "minimum": 0 },
+        "actor_id": { "type": "string", "minLength": 1 },
+        "grade": { "$ref": "#/$defs/MoveGrade" },
+        "win_prob_before": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "win_prob_after": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "win_prob_delta": { "type": "number" },
+        "event_seqs": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "category": { "type": "string", "minLength": 1 },
+        "headline": { "type": "string", "minLength": 1 }
+      }
+    },
+    "TurningPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "peak_impact_t_ms",
+        "rewind_t_ms",
+        "rewind_delta_ms",
+        "win_prob_swing",
+        "cause_category",
+        "summary",
+        "linked_event_seqs"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "peak_impact_t_ms": { "type": "integer", "minimum": 0 },
+        "rewind_t_ms": { "type": "integer", "minimum": 0 },
+        "rewind_delta_ms": { "type": "integer", "minimum": 0 },
+        "win_prob_swing": { "type": "number" },
+        "cause_category": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "linked_event_seqs": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "EvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "label", "value"],
+      "properties": {
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "label": { "type": "string", "minLength": 1 },
+        "value": { "$ref": "#/$defs/EpistemicAny" }
+      }
+    },
+    "CoachingCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rule_id",
+        "severity",
+        "category",
+        "title",
+        "timestamps_ms",
+        "evidence",
+        "pattern",
+        "finding",
+        "correction"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "major", "minor", "positive"]
+        },
+        "category": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "timestamps_ms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvidenceItem" }
+        },
+        "pattern": { "type": "string", "minLength": 1 },
+        "finding": { "type": "string", "minLength": 1 },
+        "correction": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ResourcePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t_ms",
+        "participant_id",
+        "hp",
+        "absorption",
+        "min_armor_durability_pct",
+        "gapples",
+        "xp_bottles",
+        "pearls",
+        "cobwebs",
+        "totems"
+      ],
+      "properties": {
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "participant_id": { "type": "string", "minLength": 1 },
+        "hp": { "$ref": "#/$defs/EpistemicFloat" },
+        "absorption": { "$ref": "#/$defs/EpistemicFloat" },
+        "min_armor_durability_pct": { "$ref": "#/$defs/EpistemicFloat" },
+        "gapples": { "$ref": "#/$defs/EpistemicInt" },
+        "xp_bottles": { "$ref": "#/$defs/EpistemicInt" },
+        "pearls": { "$ref": "#/$defs/EpistemicInt" },
+        "cobwebs": { "$ref": "#/$defs/EpistemicInt" },
+        "totems": { "$ref": "#/$defs/EpistemicInt" }
+      }
+    }
+  }
+}

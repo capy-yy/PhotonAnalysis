@@ -1,0 +1,796 @@
+{
+  "schema_version": "1.0.0",
+  "fight_id": "sample-diasmp-001",
+  "metadata": {
+    "mode": "diasmp",
+    "source": "synthetic_fixture",
+    "minecraft_version": "26.2",
+    "protocol_version": 776,
+    "loader": "fabric",
+    "duration_ms": 25400,
+    "deidentified": true,
+    "origin_rebased": true,
+    "recorded_month_utc": "2026-12"
+  },
+  "participants": [
+    {
+      "id": "player_a",
+      "role": "subject",
+      "tier_bracket": "HT3",
+      "initial_state": {
+        "hp": { "status": "measured", "value": 20.0 },
+        "absorption": { "status": "measured", "value": 4.0 },
+        "helmet_durability_pct": { "status": "measured", "value": 44.0 },
+        "chestplate_durability_pct": { "status": "measured", "value": 52.0 },
+        "leggings_durability_pct": { "status": "measured", "value": 49.0 },
+        "boots_durability_pct": { "status": "measured", "value": 42.0 },
+        "gapples": { "status": "measured", "value": 8 },
+        "xp_bottles": { "status": "measured", "value": 32 },
+        "pearls": { "status": "measured", "value": 4 },
+        "cobwebs": { "status": "measured", "value": 6 },
+        "totems": { "status": "measured", "value": 2 }
+      }
+    },
+    {
+      "id": "player_b",
+      "role": "opponent",
+      "tier_bracket": "HT2",
+      "initial_state": {
+        "hp": { "status": "measured", "value": 20.0 },
+        "absorption": {
+          "status": "estimated",
+          "value": 4.0,
+          "confidence": 0.85,
+          "basis": "Pre-engagement golden apple absorption particle signature observed"
+        },
+        "helmet_durability_pct": {
+          "status": "estimated",
+          "value": 82.0,
+          "confidence": 0.6,
+          "basis": "Standard DiaSMP kit baseline minus prior visible skirmish hits"
+        },
+        "chestplate_durability_pct": {
+          "status": "estimated",
+          "value": 85.0,
+          "confidence": 0.6,
+          "basis": "Standard DiaSMP kit baseline minus prior visible skirmish hits"
+        },
+        "leggings_durability_pct": {
+          "status": "estimated",
+          "value": 84.0,
+          "confidence": 0.6,
+          "basis": "Standard DiaSMP kit baseline minus prior visible skirmish hits"
+        },
+        "boots_durability_pct": {
+          "status": "estimated",
+          "value": 80.0,
+          "confidence": 0.6,
+          "basis": "Standard DiaSMP kit baseline minus prior visible skirmish hits"
+        },
+        "gapples": {
+          "status": "unavailable",
+          "reason": "Client-blind opponent inventory prior to observed consumption"
+        },
+        "xp_bottles": {
+          "status": "unavailable",
+          "reason": "Client-blind opponent inventory prior to observed throws"
+        },
+        "pearls": {
+          "status": "unavailable",
+          "reason": "Client-blind opponent inventory prior to observed throws"
+        },
+        "cobwebs": {
+          "status": "unavailable",
+          "reason": "Client-blind opponent inventory prior to observed placement"
+        },
+        "totems": {
+          "status": "unavailable",
+          "reason": "Client-blind opponent inventory; only main/offhand totem observable"
+        }
+      }
+    }
+  ],
+  "outcome": {
+    "winner_id": "player_b",
+    "reason": "kill",
+    "end_t_ms": 25400
+  },
+  "events": [
+    {
+      "seq": 1,
+      "t_ms": 0,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.0, "dy": 0.0, "dz": 0.0 } },
+      "type": "REPOSITION",
+      "details": { "distance_blocks": 6.4, "strafe_dir": "left" }
+    },
+    {
+      "seq": 2,
+      "t_ms": 650,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.4, "dy": 0.0, "dz": -2.6 } },
+      "type": "SPRINT_RESET",
+      "details": { "technique": "w_tap", "gap_ms": 65 }
+    },
+    {
+      "seq": 3,
+      "t_ms": 920,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.6, "dy": 0.42, "dz": -3.1 } },
+      "type": "ATTACK",
+      "details": { "weapon": "diamond_sword", "cooldown_pct": 1.0 }
+    },
+    {
+      "seq": 4,
+      "t_ms": 920,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.6, "dy": 0.42, "dz": -3.1 } },
+      "type": "CRIT_HIT",
+      "details": { "damage_hp": 7.5, "fall_distance": 0.34 }
+    },
+    {
+      "seq": 5,
+      "t_ms": 940,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": null,
+      "type": "HIT_CONFIRMED",
+      "details": { "reach_blocks": 2.72 }
+    },
+    {
+      "seq": 6,
+      "t_ms": 1480,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": { "status": "estimated", "value": { "dx": 0.9, "dy": 0.0, "dz": -5.8 }, "confidence": 0.92, "basis": "Client entity position update" },
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 5.0, "source": "melee" }
+    },
+    {
+      "seq": 7,
+      "t_ms": 1520,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.4, "dy": 0.18, "dz": -2.4 } },
+      "type": "KNOCKBACK",
+      "details": { "horizontal_mps": 4.2, "vertical_mps": 3.1 }
+    },
+    {
+      "seq": 8,
+      "t_ms": 2850,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": -0.3, "dy": 0.0, "dz": -1.8 } },
+      "type": "SHIELD_RAISE",
+      "details": { "hand": "offhand" }
+    },
+    {
+      "seq": 9,
+      "t_ms": 3340,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "SHIELD_DISABLE",
+      "details": { "weapon": "diamond_axe", "cooldown_ticks": 100 }
+    },
+    {
+      "seq": 10,
+      "t_ms": 4850,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.2, "dy": 0.35, "dz": -2.2 } },
+      "type": "CRIT_HIT",
+      "details": { "damage_hp": 7.0, "fall_distance": 0.28 }
+    },
+    {
+      "seq": 11,
+      "t_ms": 6800,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": { "status": "measured", "value": { "dx": 1.1, "dy": 0.0, "dz": -2.0 } },
+      "type": "COBWEB_PLACE",
+      "details": { "block": "minecraft:cobweb", "target_relative_pos": { "dx": 1.0, "dy": 0.0, "dz": -2.0 } }
+    },
+    {
+      "seq": 12,
+      "t_ms": 6920,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 1.0, "dy": 0.0, "dz": -2.0 } },
+      "type": "COBWEB_TRAPPED",
+      "details": { "speed_multiplier": 0.25 }
+    },
+    {
+      "seq": 13,
+      "t_ms": 7450,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 6.5, "crit": true }
+    },
+    {
+      "seq": 14,
+      "t_ms": 8150,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 6.0, "crit": true }
+    },
+    {
+      "seq": 15,
+      "t_ms": 9100,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 1.2, "dy": 0.0, "dz": -1.7 } },
+      "type": "COBWEB_PLACE",
+      "details": { "block": "minecraft:cobweb", "zone": "separation" }
+    },
+    {
+      "seq": 16,
+      "t_ms": 10600,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": 2.4, "dy": 0.0, "dz": -0.9 } },
+      "type": "COBWEB_ESCAPE",
+      "details": { "trapped_duration_ms": 3680, "method": "water_bucket_clear" }
+    },
+    {
+      "seq": 17,
+      "t_ms": 11500,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": null,
+      "type": "ARMOR_DURABILITY_SNAPSHOT",
+      "details": { "helmet_pct": 21.0, "chestplate_pct": 33.0, "leggings_pct": 31.0, "boots_pct": 19.0 }
+    },
+    {
+      "seq": 18,
+      "t_ms": 13100,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": null,
+      "type": "ARMOR_LOW_WARNING",
+      "details": { "slot": "helmet", "durability_pct": 14.0, "threshold_pct": 15.0 }
+    },
+    {
+      "seq": 19,
+      "t_ms": 13900,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 2.1, "dy": 0.0, "dz": -2.4 } },
+      "type": "ATTACK",
+      "details": { "weapon": "diamond_sword", "cooldown_pct": 0.94 }
+    },
+    {
+      "seq": 20,
+      "t_ms": 14650,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 5.5, "hit_slot": "helmet" }
+    },
+    {
+      "seq": 21,
+      "t_ms": 15400,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": 1.9, "dy": 0.0, "dz": -2.9 } },
+      "type": "ARMOR_BREAK",
+      "details": { "slot": "helmet", "ms_since_low_warning": 2300 }
+    },
+    {
+      "seq": 22,
+      "t_ms": 16200,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": 3.4, "dy": 0.0, "dz": -1.5 } },
+      "type": "XP_BOTTLE_THROW",
+      "details": { "count_burst": 4, "mending_effective": false, "reason_delayed": "post_helmet_break" }
+    },
+    {
+      "seq": 23,
+      "t_ms": 17400,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": 3.8, "dy": 0.0, "dz": -1.2 } },
+      "type": "GAPPLE_EAT_START",
+      "details": { "distance_to_opponent_blocks": 2.3, "safe_window": false }
+    },
+    {
+      "seq": 24,
+      "t_ms": 18200,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 7.8, "unhelmeted_penalty": true }
+    },
+    {
+      "seq": 25,
+      "t_ms": 18250,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": null,
+      "type": "GAPPLE_CANCEL",
+      "details": { "progress_ms": 850, "required_ms": 1600, "interrupted_by": "damage_taken" }
+    },
+    {
+      "seq": 26,
+      "t_ms": 19200,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": 4.2, "dy": 0.5, "dz": -0.6 } },
+      "type": "PEARL_THROW",
+      "details": { "pitch_deg": 18.0, "panic_heuristic": true, "hp_at_throw": 5.2 }
+    },
+    {
+      "seq": 27,
+      "t_ms": 19950,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": { "status": "measured", "value": { "dx": 11.4, "dy": 0.0, "dz": 4.1 } },
+      "type": "PEARL_LAND",
+      "details": { "pearl_damage_hp": 5.0, "wall_corner_trap": true }
+    },
+    {
+      "seq": 28,
+      "t_ms": 20000,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": null,
+      "type": "PEARL_COOLDOWN",
+      "details": { "cooldown_ticks": 20 }
+    },
+    {
+      "seq": 29,
+      "t_ms": 20250,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": { "status": "estimated", "value": { "dx": 10.6, "dy": 0.0, "dz": 3.4 }, "confidence": 0.9, "basis": "Follow-up pearl arrival tracked" },
+      "type": "PEARL_LAND",
+      "details": { "intercept_distance_blocks": 1.1 }
+    },
+    {
+      "seq": 30,
+      "t_ms": 20900,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 11.2, "dy": 0.0, "dz": 4.0 } },
+      "type": "REPOSITION",
+      "details": { "distance_blocks": 1.4, "cornered": true }
+    },
+    {
+      "seq": 31,
+      "t_ms": 21500,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "CRIT_HIT",
+      "details": { "damage_hp": 8.4, "combo_hit": 1 }
+    },
+    {
+      "seq": 32,
+      "t_ms": 22300,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 6.8, "combo_hit": 2 }
+    },
+    {
+      "seq": 33,
+      "t_ms": 23200,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 11.6, "dy": 0.0, "dz": 4.4 } },
+      "type": "TOTEM_POP",
+      "details": { "hand": "offhand", "post_pop_hp": 1.0, "post_pop_absorption": 4.0 }
+    },
+    {
+      "seq": 34,
+      "t_ms": 23850,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": null,
+      "type": "RE_TOTEM_DELAY",
+      "details": { "delay_ms": 650, "baseline_target_ms": 350 }
+    },
+    {
+      "seq": 35,
+      "t_ms": 24400,
+      "actor_id": "player_a",
+      "target_id": null,
+      "pos": null,
+      "type": "GAPPLE_EAT_COMPLETE",
+      "details": { "absorption_delta": 4.0 }
+    },
+    {
+      "seq": 36,
+      "t_ms": 25400,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": { "status": "measured", "value": { "dx": 11.8, "dy": 0.0, "dz": 4.5 } },
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 9.5, "lethal": true }
+    }
+  ],
+  "snapshots": [
+    {
+      "t_ms": 0,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 20.0 },
+          "absorption": { "status": "measured", "value": 4.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 44.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 52.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 49.0 },
+          "boots_durability_pct": { "status": "measured", "value": 42.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 6 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 6.4 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 20.0 },
+          "absorption": { "status": "estimated", "value": 4.0, "confidence": 0.85, "basis": "Pre-fight golden apple absorption signature" },
+          "helmet_durability_pct": { "status": "estimated", "value": 82.0, "confidence": 0.6, "basis": "Kit baseline minus prior visible hits" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 85.0, "confidence": 0.6, "basis": "Kit baseline minus prior visible hits" },
+          "leggings_durability_pct": { "status": "estimated", "value": 84.0, "confidence": 0.6, "basis": "Kit baseline minus prior visible hits" },
+          "boots_durability_pct": { "status": "estimated", "value": 80.0, "confidence": 0.6, "basis": "Kit baseline minus prior visible hits" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 6.4 }
+        }
+      ]
+    },
+    {
+      "t_ms": 3000,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 19.0 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 39.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 48.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 45.0 },
+          "boots_durability_pct": { "status": "measured", "value": 38.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 6 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.9 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 16.5 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "Depleted by crit damage event seq 4" },
+          "helmet_durability_pct": { "status": "estimated", "value": 78.0, "confidence": 0.58, "basis": "Degraded by melee exchange" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 81.0, "confidence": 0.58, "basis": "Degraded by melee exchange" },
+          "leggings_durability_pct": { "status": "estimated", "value": 80.0, "confidence": 0.58, "basis": "Degraded by melee exchange" },
+          "boots_durability_pct": { "status": "estimated", "value": 76.0, "confidence": 0.58, "basis": "Degraded by melee exchange" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.9 }
+        }
+      ]
+    },
+    {
+      "t_ms": 6200,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 19.5 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 34.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 44.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 41.0 },
+          "boots_durability_pct": { "status": "measured", "value": 33.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 6 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.5 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 11.5 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.85, "basis": "No eat event observed since seq 4" },
+          "helmet_durability_pct": { "status": "estimated", "value": 74.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 77.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
+          "leggings_durability_pct": { "status": "estimated", "value": 76.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
+          "boots_durability_pct": { "status": "estimated", "value": 72.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.5 }
+        }
+      ]
+    },
+    {
+      "t_ms": 10600,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 10.5 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 24.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 36.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 34.0 },
+          "boots_durability_pct": { "status": "measured", "value": 22.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 3.8 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 13.0 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "Natural regeneration observed" },
+          "helmet_durability_pct": { "status": "estimated", "value": 73.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 76.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "leggings_durability_pct": { "status": "estimated", "value": 75.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "boots_durability_pct": { "status": "estimated", "value": 71.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 3.8 }
+        }
+      ]
+    },
+    {
+      "t_ms": 13100,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 11.5 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 14.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 30.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 28.0 },
+          "boots_durability_pct": { "status": "measured", "value": 16.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 3.1 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 14.5 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.78, "basis": "No gapple animation observed" },
+          "helmet_durability_pct": { "status": "estimated", "value": 71.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 74.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 73.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 69.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 3.1 }
+        }
+      ]
+    },
+    {
+      "t_ms": 15400,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 8.0 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 0.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 24.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 23.0 },
+          "boots_durability_pct": { "status": "measured", "value": 11.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.4 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 14.0 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.78, "basis": "No gapple animation observed" },
+          "helmet_durability_pct": { "status": "estimated", "value": 68.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 71.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 70.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 66.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.4 }
+        }
+      ]
+    },
+    {
+      "t_ms": 18250,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 5.2 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 0.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 31.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 29.0 },
+          "boots_durability_pct": { "status": "measured", "value": 18.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 28 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.1 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 15.0 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "No gapple animation observed" },
+          "helmet_durability_pct": { "status": "estimated", "value": 67.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 70.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 69.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 65.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 2.1 }
+        }
+      ]
+    },
+    {
+      "t_ms": 20000,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 2.0 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 0.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 31.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 29.0 },
+          "boots_durability_pct": { "status": "measured", "value": 18.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 28 },
+          "pearls": { "status": "measured", "value": 3 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 8.7 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 16.0 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "Natural regeneration only" },
+          "helmet_durability_pct": { "status": "estimated", "value": 67.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 70.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 69.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 65.0, "confidence": 0.5, "basis": "Estimated durability trajectory" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 8.7 }
+        }
+      ]
+    },
+    {
+      "t_ms": 23200,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 1.0 },
+          "absorption": { "status": "measured", "value": 4.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 0.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 24.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 22.0 },
+          "boots_durability_pct": { "status": "measured", "value": 12.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 28 },
+          "pearls": { "status": "measured", "value": 3 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 1 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 1.5 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 16.5 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "Natural regeneration only" },
+          "helmet_durability_pct": { "status": "estimated", "value": 66.0, "confidence": 0.48, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 69.0, "confidence": 0.48, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 68.0, "confidence": 0.48, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 64.0, "confidence": 0.48, "basis": "Estimated durability trajectory" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 1.5 }
+        }
+      ]
+    },
+    {
+      "t_ms": 25400,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 0.0 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 0.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 19.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 18.0 },
+          "boots_durability_pct": { "status": "measured", "value": 8.0 },
+          "gapples": { "status": "measured", "value": 7 },
+          "xp_bottles": { "status": "measured", "value": 28 },
+          "pearls": { "status": "measured", "value": 3 },
+          "cobwebs": { "status": "measured", "value": 5 },
+          "totems": { "status": "measured", "value": 1 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 1.2 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 17.0 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.85, "basis": "Final kill frame" },
+          "helmet_durability_pct": { "status": "estimated", "value": 65.0, "confidence": 0.45, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 68.0, "confidence": 0.45, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 67.0, "confidence": 0.45, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 63.0, "confidence": 0.45, "basis": "Estimated durability trajectory" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 1.2 }
+        }
+      ]
+    }
+  ]
+}
