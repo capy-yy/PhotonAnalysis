@@ -103,7 +103,16 @@
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 0.0, "dy": 0.0, "dz": 0.0 } },
       "type": "REPOSITION",
-      "details": { "distance_blocks": 6.4, "strafe_dir": "left" }
+      "details": { "distance_blocks": 6.4, "strafe_dir": "left" },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+        "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+        "pose_flags": {
+          "status": "measured",
+          "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": false }
+        },
+        "rotation": { "status": "measured", "value": { "yaw": 178.4, "pitch": 2.0, "head_yaw": 178.4 } }
+      }
     },
     {
       "seq": 2,
@@ -121,7 +130,14 @@
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 0.6, "dy": 0.42, "dz": -3.1 } },
       "type": "ATTACK",
-      "details": { "weapon": "diamond_sword", "cooldown_pct": 1.0 }
+      "details": { "weapon": "diamond_sword", "cooldown_pct": 1.0 },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+        "pose_flags": {
+          "status": "measured",
+          "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+        }
+      }
     },
     {
       "seq": 4,
@@ -130,7 +146,12 @@
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 0.6, "dy": 0.42, "dz": -3.1 } },
       "type": "CRIT_HIT",
-      "details": { "damage_hp": 7.5, "fall_distance": 0.34 }
+      "details": { "damage_hp": 7.5, "fall_distance": 0.34 },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true },
+        "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" }
+      }
     },
     {
       "seq": 5,
@@ -148,7 +169,11 @@
       "target_id": "player_a",
       "pos": { "status": "estimated", "value": { "dx": 0.9, "dy": 0.0, "dz": -5.8 }, "confidence": 0.92, "basis": "Client entity position update" },
       "type": "DAMAGE_TAKEN",
-      "details": { "damage_hp": 5.0, "source": "melee" }
+      "details": { "damage_hp": 5.0, "source": "melee" },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "strong" },
+        "crit_particle": { "status": "measured", "value": false }
+      }
     },
     {
       "seq": 7,
@@ -157,7 +182,10 @@
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 0.4, "dy": 0.18, "dz": -2.4 } },
       "type": "KNOCKBACK",
-      "details": { "horizontal_mps": 4.2, "vertical_mps": 3.1 }
+      "details": { "horizontal_mps": 4.2, "vertical_mps": 3.1 },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "knockback" }
+      }
     },
     {
       "seq": 8,
@@ -166,7 +194,15 @@
       "target_id": null,
       "pos": { "status": "measured", "value": { "dx": -0.3, "dy": 0.0, "dz": -1.8 } },
       "type": "SHIELD_RAISE",
-      "details": { "hand": "offhand" }
+      "details": { "hand": "offhand" },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "unavailable", "reason": "Shield raise emits no melee attack sound cue" },
+        "offhand_item_id": { "status": "measured", "value": "minecraft:shield" },
+        "pose_flags": {
+          "status": "measured",
+          "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": true, "swinging_arm": false }
+        }
+      }
     },
     {
       "seq": 9,
@@ -175,19 +211,91 @@
       "target_id": "player_a",
       "pos": null,
       "type": "SHIELD_DISABLE",
-      "details": { "weapon": "diamond_axe", "cooldown_ticks": 100 }
+      "details": { "weapon": "diamond_axe", "cooldown_ticks": 100 },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:diamond_axe" }
+      }
     },
     {
       "seq": 10,
+      "t_ms": 3620,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": { "status": "estimated", "value": { "dx": 0.1, "dy": 0.0, "dz": -2.1 }, "confidence": 0.9, "basis": "Bait trade entry tracked locally" },
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 6.5, "source": "melee", "bait_setup": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "strong" },
+        "crit_particle": { "status": "measured", "value": false }
+      }
+    },
+    {
+      "seq": 11,
+      "t_ms": 4050,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": null,
+      "type": "DAMAGE_TAKEN",
+      "details": { "damage_hp": 3.5, "source": "melee" },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "weak" },
+        "crit_particle": { "status": "measured", "value": false }
+      }
+    },
+    {
+      "seq": 12,
+      "t_ms": 4450,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.5, "dy": 0.0, "dz": -2.1 } },
+      "type": "COBWEB_PLACE",
+      "details": { "block": "minecraft:cobweb", "zone": "bait_counter_trap" },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:cobweb" },
+        "pose_flags": {
+          "status": "measured",
+          "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "t_ms": 4600,
+      "actor_id": "player_b",
+      "target_id": "player_a",
+      "pos": { "status": "estimated", "value": { "dx": 0.5, "dy": 0.0, "dz": -2.1 }, "confidence": 0.94, "basis": "Opponent movement speed clipped inside placed cobweb" },
+      "type": "COBWEB_TRAPPED",
+      "details": { "speed_multiplier": 0.25, "baited_into_web": true }
+    },
+    {
+      "seq": 14,
       "t_ms": 4850,
       "actor_id": "player_a",
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 0.2, "dy": 0.35, "dz": -2.2 } },
       "type": "CRIT_HIT",
-      "details": { "damage_hp": 7.0, "fall_distance": 0.28 }
+      "details": { "damage_hp": 7.0, "fall_distance": 0.28, "recovered_bait_punish": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true },
+        "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" }
+      }
     },
     {
-      "seq": 11,
+      "seq": 15,
+      "t_ms": 5550,
+      "actor_id": "player_a",
+      "target_id": "player_b",
+      "pos": { "status": "measured", "value": { "dx": 0.4, "dy": 0.32, "dz": -2.3 } },
+      "type": "CRIT_HIT",
+      "details": { "damage_hp": 6.8, "fall_distance": 0.3, "recovered_bait_punish": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true }
+      }
+    },
+    {
+      "seq": 16,
       "t_ms": 6800,
       "actor_id": "player_b",
       "target_id": "player_a",
@@ -196,7 +304,7 @@
       "details": { "block": "minecraft:cobweb", "target_relative_pos": { "dx": 1.0, "dy": 0.0, "dz": -2.0 } }
     },
     {
-      "seq": 12,
+      "seq": 17,
       "t_ms": 6920,
       "actor_id": "player_a",
       "target_id": "player_b",
@@ -205,25 +313,33 @@
       "details": { "speed_multiplier": 0.25 }
     },
     {
-      "seq": 13,
+      "seq": 18,
       "t_ms": 7450,
       "actor_id": "player_b",
       "target_id": "player_a",
       "pos": null,
       "type": "DAMAGE_TAKEN",
-      "details": { "damage_hp": 6.5, "crit": true }
+      "details": { "damage_hp": 6.5, "crit": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true }
+      }
     },
     {
-      "seq": 14,
+      "seq": 19,
       "t_ms": 8150,
       "actor_id": "player_b",
       "target_id": "player_a",
       "pos": null,
       "type": "DAMAGE_TAKEN",
-      "details": { "damage_hp": 6.0, "crit": true }
+      "details": { "damage_hp": 6.0, "crit": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true }
+      }
     },
     {
-      "seq": 15,
+      "seq": 20,
       "t_ms": 9100,
       "actor_id": "player_a",
       "target_id": "player_b",
@@ -232,7 +348,7 @@
       "details": { "block": "minecraft:cobweb", "zone": "separation" }
     },
     {
-      "seq": 16,
+      "seq": 21,
       "t_ms": 10600,
       "actor_id": "player_a",
       "target_id": null,
@@ -241,7 +357,7 @@
       "details": { "trapped_duration_ms": 3680, "method": "water_bucket_clear" }
     },
     {
-      "seq": 17,
+      "seq": 22,
       "t_ms": 11500,
       "actor_id": "player_a",
       "target_id": null,
@@ -250,7 +366,7 @@
       "details": { "helmet_pct": 21.0, "chestplate_pct": 33.0, "leggings_pct": 31.0, "boots_pct": 19.0 }
     },
     {
-      "seq": 18,
+      "seq": 23,
       "t_ms": 13100,
       "actor_id": "player_a",
       "target_id": null,
@@ -259,16 +375,20 @@
       "details": { "slot": "helmet", "durability_pct": 14.0, "threshold_pct": 15.0 }
     },
     {
-      "seq": 19,
+      "seq": 24,
       "t_ms": 13900,
       "actor_id": "player_a",
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 2.1, "dy": 0.0, "dz": -2.4 } },
       "type": "ATTACK",
-      "details": { "weapon": "diamond_sword", "cooldown_pct": 0.94 }
+      "details": { "weapon": "diamond_sword", "cooldown_pct": 0.94, "blocked_by_shield": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "no_damage" },
+        "crit_particle": { "status": "measured", "value": false }
+      }
     },
     {
-      "seq": 20,
+      "seq": 25,
       "t_ms": 14650,
       "actor_id": "player_b",
       "target_id": "player_a",
@@ -277,7 +397,7 @@
       "details": { "damage_hp": 5.5, "hit_slot": "helmet" }
     },
     {
-      "seq": 21,
+      "seq": 26,
       "t_ms": 15400,
       "actor_id": "player_a",
       "target_id": null,
@@ -286,34 +406,47 @@
       "details": { "slot": "helmet", "ms_since_low_warning": 2300 }
     },
     {
-      "seq": 22,
+      "seq": 27,
       "t_ms": 16200,
       "actor_id": "player_a",
       "target_id": null,
       "pos": { "status": "measured", "value": { "dx": 3.4, "dy": 0.0, "dz": -1.5 } },
       "type": "XP_BOTTLE_THROW",
-      "details": { "count_burst": 4, "mending_effective": false, "reason_delayed": "post_helmet_break" }
+      "details": { "count_burst": 4, "mending_effective": false, "reason_delayed": "post_helmet_break" },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:experience_bottle" }
+      }
     },
     {
-      "seq": 23,
+      "seq": 28,
       "t_ms": 17400,
       "actor_id": "player_a",
       "target_id": null,
       "pos": { "status": "measured", "value": { "dx": 3.8, "dy": 0.0, "dz": -1.2 } },
       "type": "GAPPLE_EAT_START",
-      "details": { "distance_to_opponent_blocks": 2.3, "safe_window": false }
+      "details": { "distance_to_opponent_blocks": 2.3, "safe_window": false },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:golden_apple" },
+        "pose_flags": {
+          "status": "measured",
+          "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": true, "swinging_arm": false }
+        }
+      }
     },
     {
-      "seq": 24,
+      "seq": 29,
       "t_ms": 18200,
       "actor_id": "player_b",
       "target_id": "player_a",
       "pos": null,
       "type": "DAMAGE_TAKEN",
-      "details": { "damage_hp": 7.8, "unhelmeted_penalty": true }
+      "details": { "damage_hp": 7.8, "unhelmeted_penalty": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "strong" }
+      }
     },
     {
-      "seq": 25,
+      "seq": 30,
       "t_ms": 18250,
       "actor_id": "player_a",
       "target_id": null,
@@ -322,16 +455,20 @@
       "details": { "progress_ms": 850, "required_ms": 1600, "interrupted_by": "damage_taken" }
     },
     {
-      "seq": 26,
+      "seq": 31,
       "t_ms": 19200,
       "actor_id": "player_a",
       "target_id": null,
       "pos": { "status": "measured", "value": { "dx": 4.2, "dy": 0.5, "dz": -0.6 } },
       "type": "PEARL_THROW",
-      "details": { "pitch_deg": 18.0, "panic_heuristic": true, "hp_at_throw": 5.2 }
+      "details": { "pitch_deg": 18.0, "panic_heuristic": true, "hp_at_throw": 5.2 },
+      "playback_cue": {
+        "held_item_id": { "status": "measured", "value": "minecraft:ender_pearl" },
+        "rotation": { "status": "measured", "value": { "yaw": 34.0, "pitch": 18.0, "head_yaw": 34.0 } }
+      }
     },
     {
-      "seq": 27,
+      "seq": 32,
       "t_ms": 19950,
       "actor_id": "player_a",
       "target_id": null,
@@ -340,7 +477,7 @@
       "details": { "pearl_damage_hp": 5.0, "wall_corner_trap": true }
     },
     {
-      "seq": 28,
+      "seq": 33,
       "t_ms": 20000,
       "actor_id": "player_a",
       "target_id": null,
@@ -349,7 +486,7 @@
       "details": { "cooldown_ticks": 20 }
     },
     {
-      "seq": 29,
+      "seq": 34,
       "t_ms": 20250,
       "actor_id": "player_b",
       "target_id": "player_a",
@@ -358,7 +495,7 @@
       "details": { "intercept_distance_blocks": 1.1 }
     },
     {
-      "seq": 30,
+      "seq": 35,
       "t_ms": 20900,
       "actor_id": "player_a",
       "target_id": "player_b",
@@ -367,16 +504,20 @@
       "details": { "distance_blocks": 1.4, "cornered": true }
     },
     {
-      "seq": 31,
+      "seq": 36,
       "t_ms": 21500,
       "actor_id": "player_b",
       "target_id": "player_a",
       "pos": null,
       "type": "CRIT_HIT",
-      "details": { "damage_hp": 8.4, "combo_hit": 1 }
+      "details": { "damage_hp": 8.4, "combo_hit": 1 },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true }
+      }
     },
     {
-      "seq": 32,
+      "seq": 37,
       "t_ms": 22300,
       "actor_id": "player_b",
       "target_id": "player_a",
@@ -385,16 +526,19 @@
       "details": { "damage_hp": 6.8, "combo_hit": 2 }
     },
     {
-      "seq": 33,
+      "seq": 38,
       "t_ms": 23200,
       "actor_id": "player_a",
       "target_id": "player_b",
       "pos": { "status": "measured", "value": { "dx": 11.6, "dy": 0.0, "dz": 4.4 } },
       "type": "TOTEM_POP",
-      "details": { "hand": "offhand", "post_pop_hp": 1.0, "post_pop_absorption": 4.0 }
+      "details": { "hand": "offhand", "post_pop_hp": 1.0, "post_pop_absorption": 4.0 },
+      "playback_cue": {
+        "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" }
+      }
     },
     {
-      "seq": 34,
+      "seq": 39,
       "t_ms": 23850,
       "actor_id": "player_a",
       "target_id": null,
@@ -403,7 +547,7 @@
       "details": { "delay_ms": 650, "baseline_target_ms": 350 }
     },
     {
-      "seq": 35,
+      "seq": 40,
       "t_ms": 24400,
       "actor_id": "player_a",
       "target_id": null,
@@ -412,13 +556,17 @@
       "details": { "absorption_delta": 4.0 }
     },
     {
-      "seq": 36,
+      "seq": 41,
       "t_ms": 25400,
       "actor_id": "player_b",
       "target_id": "player_a",
       "pos": { "status": "measured", "value": { "dx": 11.8, "dy": 0.0, "dz": 4.5 } },
       "type": "DAMAGE_TAKEN",
-      "details": { "damage_hp": 9.5, "lethal": true }
+      "details": { "damage_hp": 9.5, "lethal": true },
+      "playback_cue": {
+        "attack_sound_cue": { "status": "measured", "value": "crit" },
+        "crit_particle": { "status": "measured", "value": true }
+      }
     }
   ],
   "snapshots": [
@@ -497,11 +645,48 @@
       ]
     },
     {
+      "t_ms": 4200,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "hp": { "status": "measured", "value": 9.0 },
+          "absorption": { "status": "measured", "value": 0.0 },
+          "helmet_durability_pct": { "status": "measured", "value": 36.0 },
+          "chestplate_durability_pct": { "status": "measured", "value": 46.0 },
+          "leggings_durability_pct": { "status": "measured", "value": 43.0 },
+          "boots_durability_pct": { "status": "measured", "value": 35.0 },
+          "gapples": { "status": "measured", "value": 8 },
+          "xp_bottles": { "status": "measured", "value": 32 },
+          "pearls": { "status": "measured", "value": 4 },
+          "cobwebs": { "status": "measured", "value": 6 },
+          "totems": { "status": "measured", "value": 2 },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 1.8 }
+        },
+        {
+          "participant_id": "player_b",
+          "hp": { "status": "measured", "value": 17.5 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "Natural regeneration prior to cobweb bait" },
+          "helmet_durability_pct": { "status": "estimated", "value": 78.0, "confidence": 0.58, "basis": "No hits taken during shield-disable trade" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 81.0, "confidence": 0.58, "basis": "No hits taken during shield-disable trade" },
+          "leggings_durability_pct": { "status": "estimated", "value": 80.0, "confidence": 0.58, "basis": "No hits taken during shield-disable trade" },
+          "boots_durability_pct": { "status": "estimated", "value": 76.0, "confidence": 0.58, "basis": "No hits taken during shield-disable trade" },
+          "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
+          "in_cobweb": { "status": "measured", "value": false },
+          "distance_to_opponent_blocks": { "status": "measured", "value": 1.8 }
+        }
+      ]
+    },
+    {
       "t_ms": 6200,
       "participants": [
         {
           "participant_id": "player_a",
-          "hp": { "status": "measured", "value": 19.5 },
+          "hp": { "status": "measured", "value": 14.5 },
           "absorption": { "status": "measured", "value": 0.0 },
           "helmet_durability_pct": { "status": "measured", "value": 34.0 },
           "chestplate_durability_pct": { "status": "measured", "value": 44.0 },
@@ -510,25 +695,25 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 32 },
           "pearls": { "status": "measured", "value": 4 },
-          "cobwebs": { "status": "measured", "value": 6 },
+          "cobwebs": { "status": "measured", "value": 5 },
           "totems": { "status": "measured", "value": 2 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 2.5 }
         },
         {
           "participant_id": "player_b",
-          "hp": { "status": "measured", "value": 11.5 },
-          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.85, "basis": "No eat event observed since seq 4" },
-          "helmet_durability_pct": { "status": "estimated", "value": 74.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
-          "chestplate_durability_pct": { "status": "estimated", "value": 77.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
-          "leggings_durability_pct": { "status": "estimated", "value": 76.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
-          "boots_durability_pct": { "status": "estimated", "value": 72.0, "confidence": 0.55, "basis": "Degraded by crit hit seq 10" },
+          "hp": { "status": "measured", "value": 7.5 },
+          "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.85, "basis": "Punished inside player_a bait cobweb" },
+          "helmet_durability_pct": { "status": "estimated", "value": 72.0, "confidence": 0.55, "basis": "Degraded by crit hits seq 14-15" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 75.0, "confidence": 0.55, "basis": "Degraded by crit hits seq 14-15" },
+          "leggings_durability_pct": { "status": "estimated", "value": 74.0, "confidence": 0.55, "basis": "Degraded by crit hits seq 14-15" },
+          "boots_durability_pct": { "status": "estimated", "value": 70.0, "confidence": 0.55, "basis": "Degraded by crit hits seq 14-15" },
           "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "cobwebs": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
-          "in_cobweb": { "status": "measured", "value": false },
+          "in_cobweb": { "status": "measured", "value": true },
           "distance_to_opponent_blocks": { "status": "measured", "value": 2.5 }
         }
       ]
@@ -547,7 +732,7 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 32 },
           "pearls": { "status": "measured", "value": 4 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 2 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 3.8 }
@@ -556,10 +741,10 @@
           "participant_id": "player_b",
           "hp": { "status": "measured", "value": 13.0 },
           "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.8, "basis": "Natural regeneration observed" },
-          "helmet_durability_pct": { "status": "estimated", "value": 73.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
-          "chestplate_durability_pct": { "status": "estimated", "value": 76.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
-          "leggings_durability_pct": { "status": "estimated", "value": 75.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
-          "boots_durability_pct": { "status": "estimated", "value": 71.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "helmet_durability_pct": { "status": "estimated", "value": 71.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 74.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "leggings_durability_pct": { "status": "estimated", "value": 73.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
+          "boots_durability_pct": { "status": "estimated", "value": 69.0, "confidence": 0.55, "basis": "Minimal trade damage during cobweb trap" },
           "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
@@ -584,7 +769,7 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 32 },
           "pearls": { "status": "measured", "value": 4 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 2 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 3.1 }
@@ -593,10 +778,10 @@
           "participant_id": "player_b",
           "hp": { "status": "measured", "value": 14.5 },
           "absorption": { "status": "estimated", "value": 0.0, "confidence": 0.78, "basis": "No gapple animation observed" },
-          "helmet_durability_pct": { "status": "estimated", "value": 71.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
-          "chestplate_durability_pct": { "status": "estimated", "value": 74.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
-          "leggings_durability_pct": { "status": "estimated", "value": 73.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
-          "boots_durability_pct": { "status": "estimated", "value": 69.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "helmet_durability_pct": { "status": "estimated", "value": 70.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "chestplate_durability_pct": { "status": "estimated", "value": 73.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "leggings_durability_pct": { "status": "estimated", "value": 72.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
+          "boots_durability_pct": { "status": "estimated", "value": 68.0, "confidence": 0.52, "basis": "Estimated durability trajectory" },
           "gapples": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "xp_bottles": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "pearls": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
@@ -621,7 +806,7 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 32 },
           "pearls": { "status": "measured", "value": 4 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 2 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 2.4 }
@@ -658,7 +843,7 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 28 },
           "pearls": { "status": "measured", "value": 4 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 2 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 2.1 }
@@ -695,7 +880,7 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 28 },
           "pearls": { "status": "measured", "value": 3 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 2 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 8.7 }
@@ -732,7 +917,7 @@
           "gapples": { "status": "measured", "value": 8 },
           "xp_bottles": { "status": "measured", "value": 28 },
           "pearls": { "status": "measured", "value": 3 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 1 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 1.5 }
@@ -769,7 +954,7 @@
           "gapples": { "status": "measured", "value": 7 },
           "xp_bottles": { "status": "measured", "value": 28 },
           "pearls": { "status": "measured", "value": 3 },
-          "cobwebs": { "status": "measured", "value": 5 },
+          "cobwebs": { "status": "measured", "value": 4 },
           "totems": { "status": "measured", "value": 1 },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 1.2 }
@@ -789,6 +974,174 @@
           "totems": { "status": "unavailable", "reason": "Client-blind opponent inventory" },
           "in_cobweb": { "status": "measured", "value": false },
           "distance_to_opponent_blocks": { "status": "measured", "value": 1.2 }
+        }
+      ]
+    }
+  ],
+  "playback_keyframes": [
+    {
+      "t_ms": 0,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "pos": { "status": "measured", "value": { "dx": 0.0, "dy": 0.0, "dz": 0.0 } },
+          "rotation": { "status": "measured", "value": { "yaw": 178.4, "pitch": 2.0, "head_yaw": 178.4 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": false }
+          }
+        },
+        {
+          "participant_id": "player_b",
+          "pos": { "status": "measured", "value": { "dx": 0.2, "dy": 0.0, "dz": -6.4 } },
+          "rotation": { "status": "measured", "value": { "yaw": 2.1, "pitch": 1.5, "head_yaw": 2.1 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "estimated",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": false },
+            "confidence": 0.9,
+            "basis": "Client sprint particle + movement velocity"
+          }
+        }
+      ]
+    },
+    {
+      "t_ms": 4200,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "pos": { "status": "measured", "value": { "dx": 0.1, "dy": 0.0, "dz": -1.9 } },
+          "rotation": { "status": "measured", "value": { "yaw": 175.0, "pitch": 14.0, "head_yaw": 175.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:cobweb" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:shield" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": false }
+          }
+        },
+        {
+          "participant_id": "player_b",
+          "pos": { "status": "measured", "value": { "dx": 0.3, "dy": 0.0, "dz": -3.7 } },
+          "rotation": { "status": "measured", "value": { "yaw": -4.0, "pitch": 5.0, "head_yaw": -4.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "unavailable", "reason": "Shield/offhand swap packet omitted during sprint frame" },
+          "pose_flags": {
+            "status": "estimated",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true },
+            "confidence": 0.88,
+            "basis": "Observed forward sprint and swing animation"
+          }
+        }
+      ]
+    },
+    {
+      "t_ms": 6200,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "pos": { "status": "measured", "value": { "dx": 0.4, "dy": 0.3, "dz": -2.3 } },
+          "rotation": { "status": "measured", "value": { "yaw": 179.0, "pitch": 10.2, "head_yaw": 179.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+          }
+        },
+        {
+          "participant_id": "player_b",
+          "pos": { "status": "measured", "value": { "dx": 0.5, "dy": 0.0, "dz": -2.1 } },
+          "rotation": { "status": "measured", "value": { "yaw": 1.2, "pitch": 18.0, "head_yaw": 1.2 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:water_bucket" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+          }
+        }
+      ]
+    },
+    {
+      "t_ms": 15400,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "pos": { "status": "measured", "value": { "dx": 1.9, "dy": 0.0, "dz": -2.9 } },
+          "rotation": { "status": "measured", "value": { "yaw": 142.0, "pitch": 8.0, "head_yaw": 142.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": false }
+          }
+        },
+        {
+          "participant_id": "player_b",
+          "pos": { "status": "measured", "value": { "dx": 2.4, "dy": 0.0, "dz": -5.2 } },
+          "rotation": { "status": "measured", "value": { "yaw": -28.0, "pitch": 4.0, "head_yaw": -28.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+          }
+        }
+      ]
+    },
+    {
+      "t_ms": 20000,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "pos": { "status": "measured", "value": { "dx": 11.4, "dy": 0.0, "dz": 4.1 } },
+          "rotation": { "status": "measured", "value": { "yaw": -132.0, "pitch": 12.0, "head_yaw": -132.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:golden_apple" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": false, "crouching": true, "swimming": false, "using_item": false, "swinging_arm": false }
+          }
+        },
+        {
+          "participant_id": "player_b",
+          "pos": { "status": "estimated", "value": { "dx": 5.2, "dy": 0.0, "dz": -1.8 }, "confidence": 0.9, "basis": "Interpolated tracking during pearl flight" },
+          "rotation": { "status": "measured", "value": { "yaw": 48.0, "pitch": 15.0, "head_yaw": 48.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:ender_pearl" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+          }
+        }
+      ]
+    },
+    {
+      "t_ms": 25400,
+      "participants": [
+        {
+          "participant_id": "player_a",
+          "pos": { "status": "measured", "value": { "dx": 11.8, "dy": 0.0, "dz": 4.5 } },
+          "rotation": { "status": "measured", "value": { "yaw": -140.0, "pitch": 22.0, "head_yaw": -140.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:golden_apple" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": false, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": false }
+          }
+        },
+        {
+          "participant_id": "player_b",
+          "pos": { "status": "measured", "value": { "dx": 11.0, "dy": 0.25, "dz": 3.6 } },
+          "rotation": { "status": "measured", "value": { "yaw": 42.0, "pitch": 14.0, "head_yaw": 42.0 } },
+          "held_item_id": { "status": "measured", "value": "minecraft:diamond_sword" },
+          "offhand_item_id": { "status": "measured", "value": "minecraft:totem_of_undying" },
+          "pose_flags": {
+            "status": "measured",
+            "value": { "sprinting": true, "crouching": false, "swimming": false, "using_item": false, "swinging_arm": true }
+          }
         }
       ]
     }

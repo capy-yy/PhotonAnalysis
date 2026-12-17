@@ -23,6 +23,17 @@ class FightSummary:
     event_type_counts: dict[str, int]
 
 
+@dataclass(frozen=True)
+class FeedbackQualityStats:
+    total_labels: int
+    accurate_count: int
+    false_positive_count: int
+    won_back_override_count: int
+    precision_rate: float | None
+    false_positive_rate: float | None
+    label_counts: dict[str, int]
+
+
 def _tally_epistemic(obj: Any, counts: Counter[str]) -> None:
     if isinstance(obj, dict):
         status = obj.get("status")
@@ -54,12 +65,38 @@ def summarize_fight(payload: dict[str, Any]) -> FightSummary:
     )
 
 
+def summarize_user_feedback(analyses: list[dict[str, Any]]) -> FeedbackQualityStats:
+    """Aggregate structured 'Label This' ground-truth tags for calibration & ML gating."""
+    counts: Counter[str] = Counter()
+    for analysis in analyses:
+        for entry in analysis.get("user_feedback", []):
+            counts[entry["label"]] += 1
+
+    total = sum(counts.values())
+    accurate = counts["ACCURATE"]
+    false_positives = counts["FALSE_POSITIVE"]
+    won_back_overrides = counts["INTENTIONAL_BAIT_WON_BACK"]
+
+    precision_rate = round(accurate / total, 4) if total > 0 else None
+    false_positive_rate = round(false_positives / total, 4) if total > 0 else None
+
+    return FeedbackQualityStats(
+        total_labels=total,
+        accurate_count=accurate,
+        false_positive_count=false_positives,
+        won_back_override_count=won_back_overrides,
+        precision_rate=precision_rate,
+        false_positive_rate=false_positive_rate,
+        label_counts=dict(sorted(counts.items())),
+    )
+
+
 def calibration_baseline_stub() -> dict[str, str]:
     """Placeholder interface for Phase 5/7 deterministic Eval Bar weight calibration."""
     return {
         "status": "stub",
         "phase": "Phase 5/7",
-        "notes": "Calibrates deterministic photon-core Eval Bar weights on 50-100 community DiaSMP fights.",
+        "notes": "Calibrates deterministic photon-core Eval Bar weights and audits user-label false-positive rates.",
     }
 
 

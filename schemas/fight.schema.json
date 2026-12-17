@@ -46,6 +46,12 @@
       "items": {
         "$ref": "#/$defs/StateSnapshot"
       }
+    },
+    "playback_keyframes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlaybackKeyframe"
+      }
     }
   },
   "$defs": {
@@ -190,6 +196,239 @@
           }
         }
       ]
+    },
+    "EpistemicString": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "string" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "AttackSoundCue": {
+      "type": "string",
+      "enum": ["crit", "strong", "weak", "knockback", "no_damage"]
+    },
+    "EpistemicAttackSoundCue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "$ref": "#/$defs/AttackSoundCue" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "$ref": "#/$defs/AttackSoundCue" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "Rotation2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["yaw", "pitch", "head_yaw"],
+      "properties": {
+        "yaw": { "type": "number" },
+        "pitch": { "type": "number" },
+        "head_yaw": { "type": "number" }
+      }
+    },
+    "EpistemicRotation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "$ref": "#/$defs/Rotation2D" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "$ref": "#/$defs/Rotation2D" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "PoseFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sprinting", "crouching", "swimming", "using_item", "swinging_arm"],
+      "properties": {
+        "sprinting": { "type": "boolean" },
+        "crouching": { "type": "boolean" },
+        "swimming": { "type": "boolean" },
+        "using_item": { "type": "boolean" },
+        "swinging_arm": { "type": "boolean" }
+      }
+    },
+    "EpistemicPoseFlags": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "$ref": "#/$defs/PoseFlags" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "confidence", "basis"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "$ref": "#/$defs/PoseFlags" },
+            "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "const": "unavailable" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "PlaybackCue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attack_sound_cue": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicAttackSoundCue" },
+            { "type": "null" }
+          ]
+        },
+        "crit_particle": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicBool" },
+            { "type": "null" }
+          ]
+        },
+        "held_item_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicString" },
+            { "type": "null" }
+          ]
+        },
+        "offhand_item_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicString" },
+            { "type": "null" }
+          ]
+        },
+        "pose_flags": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicPoseFlags" },
+            { "type": "null" }
+          ]
+        },
+        "rotation": {
+          "anyOf": [
+            { "$ref": "#/$defs/EpistemicRotation" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "ParticipantKeyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participant_id",
+        "pos",
+        "rotation",
+        "held_item_id",
+        "offhand_item_id",
+        "pose_flags"
+      ],
+      "properties": {
+        "participant_id": { "type": "string", "minLength": 1 },
+        "pos": { "$ref": "#/$defs/EpistemicPosition" },
+        "rotation": { "$ref": "#/$defs/EpistemicRotation" },
+        "held_item_id": { "$ref": "#/$defs/EpistemicString" },
+        "offhand_item_id": { "$ref": "#/$defs/EpistemicString" },
+        "pose_flags": { "$ref": "#/$defs/EpistemicPoseFlags" }
+      }
+    },
+    "PlaybackKeyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "participants"],
+      "properties": {
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "participants": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/ParticipantKeyframe" }
+        }
+      }
     },
     "GameMode": {
       "type": "string",
@@ -347,7 +586,13 @@
           ]
         },
         "type": { "$ref": "#/$defs/EventType" },
-        "details": { "type": "object" }
+        "details": { "type": "object" },
+        "playback_cue": {
+          "anyOf": [
+            { "$ref": "#/$defs/PlaybackCue" },
+            { "type": "null" }
+          ]
+        }
       }
     },
     "ParticipantSnapshot": {

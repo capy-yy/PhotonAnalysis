@@ -158,6 +158,16 @@
       "argb_container": "0xFF2D4715",
       "argb_on_container": "0xFFECFCCB"
     },
+    "WON_BACK": {
+      "label": "Won Back",
+      "glyph": "↺",
+      "accent": "#A78BFA",
+      "container": "#27204A",
+      "on_container": "#EDE9FE",
+      "argb_accent": "0xFFA78BFA",
+      "argb_container": "0xFF27204A",
+      "argb_on_container": "0xFFEDE9FE"
+    },
     "INACCURACY": {
       "label": "Inaccuracy",
       "glyph": "?!",
@@ -187,6 +197,35 @@
       "argb_accent": "0xFFF87171",
       "argb_container": "0xFF5B141A",
       "argb_on_container": "0xFFFEE2E2"
+    }
+  },
+  "feedback_chips": {
+    "accurate": {
+      "label": "Accurate",
+      "accent": "#7CE4D8",
+      "container": "#114F48",
+      "on_container": "#A7F3EA",
+      "argb_accent": "0xFF7CE4D8",
+      "argb_container": "0xFF114F48",
+      "argb_on_container": "0xFFA7F3EA"
+    },
+    "override_chip": {
+      "label": "Override",
+      "accent": "#9EC0FF",
+      "container": "#1B468F",
+      "on_container": "#D6E3FF",
+      "argb_accent": "0xFF9EC0FF",
+      "argb_container": "0xFF1B468F",
+      "argb_on_container": "0xFFD6E3FF"
+    },
+    "false_positive": {
+      "label": "False positive",
+      "accent": "#FFB4AB",
+      "container": "#5B141A",
+      "on_container": "#FFDAD6",
+      "argb_accent": "0xFFFFB4AB",
+      "argb_container": "0xFF5B141A",
+      "argb_on_container": "0xFFFFDAD6"
     }
   },
   "diasmp_resources": {

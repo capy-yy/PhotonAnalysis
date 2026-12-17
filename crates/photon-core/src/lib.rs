@@ -83,6 +83,7 @@ pub(crate) fn build_baseline_analysis(fight: &FightRecording) -> AnalysisResult 
         + grade_counts.great
         + grade_counts.best
         + grade_counts.good
+        + grade_counts.won_back
         + grade_counts.inaccuracy
         + grade_counts.mistake
         + grade_counts.blunder) as f64;
@@ -91,6 +92,7 @@ pub(crate) fn build_baseline_analysis(fight: &FightRecording) -> AnalysisResult 
             + grade_counts.great as f64 * 94.0
             + grade_counts.best as f64 * 90.0
             + grade_counts.good as f64 * 80.0
+            + grade_counts.won_back as f64 * 88.0
             + grade_counts.inaccuracy as f64 * 58.0
             + grade_counts.mistake as f64 * 35.0
             + grade_counts.blunder as f64 * 12.0)
@@ -125,12 +127,14 @@ pub(crate) fn build_baseline_analysis(fight: &FightRecording) -> AnalysisResult 
         turning_points,
         coaching_cards,
         resource_timeline,
+        user_feedback: Vec::new(),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use photon_schema::{MoveGrade, RecoveryClassification};
 
     const SAMPLE_DIASMP_FIGHT: &str =
         include_str!("../../../fixtures/sample-diasmp-001.fight.json");
@@ -149,6 +153,15 @@ mod tests {
         assert!(!first.resource_timeline.is_empty());
         assert!(!first.coaching_cards.is_empty());
         assert!(!first.turning_points.is_empty());
+        assert!(first.user_feedback.is_empty());
+        assert!(first.summary.grade_counts.won_back >= 1);
+        assert!(first.graded_exchanges.iter().any(|ex| {
+            ex.grade == MoveGrade::WonBack
+                && ex.won_back.as_ref().is_some_and(|w| {
+                    w.is_won_back
+                        && w.classification_tag == Some(RecoveryClassification::RecoveredTrade)
+                })
+        }));
         assert!(first.summary.data_completeness.measured_fields > 0);
         assert!(first.summary.data_completeness.estimated_fields > 0);
         assert!(first.summary.data_completeness.unavailable_fields > 0);

@@ -138,6 +138,69 @@ pub struct Position3D {
     pub dz: f64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum AttackSoundCue {
+    Crit,
+    Strong,
+    Weak,
+    Knockback,
+    NoDamage,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Rotation2D {
+    pub yaw: f64,
+    pub pitch: f64,
+    pub head_yaw: f64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PoseFlags {
+    pub sprinting: bool,
+    pub crouching: bool,
+    pub swimming: bool,
+    pub using_item: bool,
+    pub swinging_arm: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PlaybackCue {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attack_sound_cue: Option<Epistemic<AttackSoundCue>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub crit_particle: Option<Epistemic<bool>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub held_item_id: Option<Epistemic<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub offhand_item_id: Option<Epistemic<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pose_flags: Option<Epistemic<PoseFlags>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<Epistemic<Rotation2D>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ParticipantKeyframe {
+    pub participant_id: String,
+    pub pos: Epistemic<Position3D>,
+    pub rotation: Epistemic<Rotation2D>,
+    pub held_item_id: Epistemic<String>,
+    pub offhand_item_id: Epistemic<String>,
+    pub pose_flags: Epistemic<PoseFlags>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PlaybackKeyframe {
+    pub t_ms: u64,
+    pub participants: Vec<ParticipantKeyframe>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FightMetadata {
@@ -228,6 +291,8 @@ pub struct CombatEvent {
     #[serde(rename = "type")]
     pub event_type: EventType,
     pub details: serde_json::Map<String, serde_json::Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub playback_cue: Option<PlaybackCue>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -266,6 +331,8 @@ pub struct FightRecording {
     pub outcome: FightOutcome,
     pub events: Vec<CombatEvent>,
     pub snapshots: Vec<StateSnapshot>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub playback_keyframes: Vec<PlaybackKeyframe>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
@@ -319,6 +386,7 @@ pub struct GradeCounts {
     pub great: u32,
     pub best: u32,
     pub good: u32,
+    pub won_back: u32,
     pub inaccuracy: u32,
     pub mistake: u32,
     pub blunder: u32,
@@ -373,9 +441,32 @@ pub enum MoveGrade {
     Great,
     Best,
     Good,
+    WonBack,
     Inaccuracy,
     Mistake,
     Blunder,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum RecoveryClassification {
+    RecoveredTrade,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct WonBackRecovery {
+    pub is_won_back: bool,
+    pub immediate_window_ms: u64,
+    pub recovery_window_ms: u64,
+    pub immediate_delta: f64,
+    pub recovery_delta: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recovered_at_t_ms: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub classification_tag: Option<RecoveryClassification>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub summary: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -392,6 +483,8 @@ pub struct GradedExchange {
     pub event_seqs: Vec<u64>,
     pub category: String,
     pub headline: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub won_back: Option<WonBackRecovery>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -454,6 +547,44 @@ pub struct ResourcePoint {
     pub totems: Epistemic<i64>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum UserFeedbackLabel {
+    Accurate,
+    IntentionalBaitWonBack,
+    MissedHit,
+    SpacingError,
+    ArmorXpTiming,
+    PearlCobwebError,
+    PingDesync,
+    FalsePositive,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum FeedbackTargetType {
+    CoachingCard,
+    GradedExchange,
+    TurningPoint,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum FeedbackSurface {
+    Web,
+    Mod,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct UserFeedbackEntry {
+    pub target_type: FeedbackTargetType,
+    pub target_id: String,
+    pub t_ms: u64,
+    pub label: UserFeedbackLabel,
+    pub source_surface: FeedbackSurface,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct AnalysisResult {
@@ -468,6 +599,8 @@ pub struct AnalysisResult {
     pub turning_points: Vec<TurningPoint>,
     pub coaching_cards: Vec<CoachingCard>,
     pub resource_timeline: Vec<ResourcePoint>,
+    #[serde(default)]
+    pub user_feedback: Vec<UserFeedbackEntry>,
 }
 
 #[cfg(test)]
@@ -489,6 +622,28 @@ mod tests {
         assert!(fight.metadata.deidentified);
         assert!(fight.metadata.origin_rebased);
         assert_eq!(fight.participants.len(), 2);
+        assert!(!fight.playback_keyframes.is_empty());
+
+        let cues: Vec<&PlaybackCue> = fight
+            .events
+            .iter()
+            .filter_map(|e| e.playback_cue.as_ref())
+            .collect();
+        assert!(cues.iter().any(|c| matches!(
+            c.attack_sound_cue,
+            Some(Epistemic::Measured {
+                value: AttackSoundCue::Crit
+            })
+        )));
+        assert!(cues.iter().any(|c| matches!(
+            c.attack_sound_cue,
+            Some(Epistemic::Measured {
+                value: AttackSoundCue::NoDamage
+            })
+        )));
+        assert!(cues
+            .iter()
+            .any(|c| matches!(c.attack_sound_cue, Some(Epistemic::Unavailable { .. }))));
 
         let subject = &fight.participants[0];
         let opponent = &fight.participants[1];
@@ -518,6 +673,37 @@ mod tests {
         let serialized = serde_json::to_string(&fight).expect("serialize");
         let reparsed: FightRecording = serde_json::from_str(&serialized).expect("reparse");
         assert_eq!(fight, reparsed);
+    }
+
+    #[test]
+    fn won_back_and_user_feedback_round_trip() {
+        let recovery = WonBackRecovery {
+            is_won_back: true,
+            immediate_window_ms: 1500,
+            recovery_window_ms: 5500,
+            immediate_delta: -0.29,
+            recovery_delta: 0.28,
+            recovered_at_t_ms: Some(6200),
+            classification_tag: Some(RecoveryClassification::RecoveredTrade),
+            summary: Some("Lost -29.0% at 3.6s -> Won back +28.0% by 6.2s".to_string()),
+        };
+        let feedback = UserFeedbackEntry {
+            target_type: FeedbackTargetType::GradedExchange,
+            target_id: "ex-10".to_string(),
+            t_ms: 3620,
+            label: UserFeedbackLabel::IntentionalBaitWonBack,
+            source_surface: FeedbackSurface::Web,
+        };
+        let rec_json = serde_json::to_string(&recovery).expect("serialize recovery");
+        let fb_json = serde_json::to_string(&feedback).expect("serialize feedback");
+        assert_eq!(
+            serde_json::from_str::<WonBackRecovery>(&rec_json).expect("reparse recovery"),
+            recovery
+        );
+        assert_eq!(
+            serde_json::from_str::<UserFeedbackEntry>(&fb_json).expect("reparse feedback"),
+            feedback
+        );
     }
 
     #[test]

@@ -13,7 +13,8 @@
     formatEpistemic,
     type AnalysisResult,
     type FightRecording,
-    type MoveGrade
+    type MoveGrade,
+    type UserFeedbackLabel
   } from '../lib/types';
   import { analyzeFight, parseAndAnalyzeReplay } from '../lib/wasm';
 
@@ -26,6 +27,18 @@
   let errorMessage = $state<string | null>(null);
   let selectedTimestampMs = $state<number>(15400);
   let selectedMode = $state<'diasmp' | 'generic_combat' | 'spear_mace' | 'nethpot' | 'sword'>('diasmp');
+  let cardFeedback = $state<Record<string, UserFeedbackLabel>>({});
+
+  const feedbackOptions: Array<{ label: UserFeedbackLabel; text: string }> = [
+    { label: 'ACCURATE', text: 'Accurate' },
+    { label: 'INTENTIONAL_BAIT_WON_BACK', text: 'Intentional bait / Won back' },
+    { label: 'MISSED_HIT', text: 'Missed hit' },
+    { label: 'SPACING_ERROR', text: 'Spacing error' },
+    { label: 'ARMOR_XP_TIMING', text: 'Armor/XP timing' },
+    { label: 'PEARL_COBWEB_ERROR', text: 'Pearl/cobweb error' },
+    { label: 'PING_DESYNC', text: 'Ping / desync' },
+    { label: 'FALSE_POSITIVE', text: 'False positive' }
+  ];
 
   const modeMatrix = [
     { id: 'diasmp', label: 'DiaSMP', level: 'FULL' },
@@ -40,6 +53,7 @@
     'GREAT',
     'BEST',
     'GOOD',
+    'WON_BACK',
     'INACCURACY',
     'MISTAKE',
     'BLUNDER'
@@ -245,6 +259,13 @@
             </span>
           {/each}
         </div>
+
+        {#each analysis.graded_exchanges.filter((ex) => ex.won_back?.is_won_back) as wb}
+          <div class="won-back-note">
+            <strong class="mono">{moveGradeTokens.WON_BACK.glyph} Won Back</strong>
+            <span>{wb.headline}</span>
+          </div>
+        {/each}
       </Card>
 
       <Card variant="outlined">
@@ -308,6 +329,22 @@
                 <dd>{card.correction}</dd>
               </div>
             </dl>
+            <div class="feedback-bar" aria-label="Label this finding">
+              <span class="feedback-caption mono">Label This (local only • enum-only, zero PII):</span>
+              <div class="feedback-chips">
+                {#each feedbackOptions as opt}
+                  <Chip
+                    variant="general"
+                    selected={cardFeedback[card.id] === opt.label}
+                    onclick={() => {
+                      cardFeedback = { ...cardFeedback, [card.id]: opt.label };
+                    }}
+                  >
+                    {opt.text}
+                  </Chip>
+                {/each}
+              </div>
+            </div>
           </Card>
         {/each}
       </div>
@@ -574,5 +611,38 @@
     padding-left: 1.1rem;
     font-size: 0.8rem;
     color: var(--m3c-on-surface-variant);
+  }
+
+  .won-back-note {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--m3-shape-medium);
+    background: #27204a;
+    color: #ede9fe;
+    border: 1px solid var(--pa-grade-won-back);
+    font-size: 0.84rem;
+  }
+
+  .feedback-bar {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--m3c-outline-variant);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .feedback-caption {
+    font-size: 0.72rem;
+    color: var(--m3c-on-surface-variant);
+  }
+
+  .feedback-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
 </style>

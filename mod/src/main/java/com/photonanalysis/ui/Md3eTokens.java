@@ -38,9 +38,23 @@ public final class Md3eTokens {
     public static final int GRADE_GREAT_ACCENT = 0xFF60A5FA;
     public static final int GRADE_BEST_ACCENT = 0xFF4ADE80;
     public static final int GRADE_GOOD_ACCENT = 0xFFA3E635;
+    public static final int GRADE_WON_BACK_ACCENT = 0xFFA78BFA;
+    public static final int GRADE_WON_BACK_CONTAINER = 0xFF27204A;
+    public static final int GRADE_WON_BACK_ON_CONTAINER = 0xFFEDE9FE;
     public static final int GRADE_INACCURACY_ACCENT = 0xFFFACC15;
     public static final int GRADE_MISTAKE_ACCENT = 0xFFFB923C;
     public static final int GRADE_BLUNDER_ACCENT = 0xFFF87171;
+
+    // Interactive "Label This" verification chip tokens
+    public static final int FEEDBACK_ACCURATE_ACCENT = 0xFF7CE4D8;
+    public static final int FEEDBACK_ACCURATE_CONTAINER = 0xFF114F48;
+    public static final int FEEDBACK_ACCURATE_ON_CONTAINER = 0xFFA7F3EA;
+    public static final int FEEDBACK_OVERRIDE_ACCENT = 0xFF9EC0FF;
+    public static final int FEEDBACK_OVERRIDE_CONTAINER = 0xFF1B468F;
+    public static final int FEEDBACK_OVERRIDE_ON_CONTAINER = 0xFFD6E3FF;
+    public static final int FEEDBACK_FALSE_POSITIVE_ACCENT = 0xFFFFB4AB;
+    public static final int FEEDBACK_FALSE_POSITIVE_CONTAINER = 0xFF5B141A;
+    public static final int FEEDBACK_FALSE_POSITIVE_ON_CONTAINER = 0xFFFFDAD6;
 
     // Shape radii (dp/px)
     public static final int RADIUS_SM = 8;

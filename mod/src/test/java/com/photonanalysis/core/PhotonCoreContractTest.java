@@ -1,6 +1,8 @@
 package com.photonanalysis.core;
 
 import com.photonanalysis.capture.FightSessionBuffer;
+import com.photonanalysis.replay.DummyReplayController;
+import com.photonanalysis.replay.NoOpDummyReplayController;
 import com.photonanalysis.ui.Md3eTokens;
 import org.junit.jupiter.api.Test;
 
@@ -11,12 +13,42 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class PhotonCoreContractTest {
     @Test
-    void fairPlayInvariantsEnforcePassiveMode() {
+    void fairPlayInvariantsEnforcePassiveModeAndDummyCombatLockout() {
         assertDoesNotThrow(FairPlayPolicy::assertFairPlayInvariants);
         assertFalse(FairPlayPolicy.LIVE_COMBAT_HUD_ALLOWED);
         assertFalse(FairPlayPolicy.OUTBOUND_GAMEPLAY_PACKETS_ALLOWED);
         assertFalse(FairPlayPolicy.OPT_IN_UPLOAD_DEFAULT);
         assertTrue(FairPlayPolicy.LOCAL_FIRST_STORAGE);
+        assertTrue(FairPlayPolicy.DUMMY_REPLAY_CLIENT_ONLY);
+        assertFalse(FairPlayPolicy.DUMMY_REPLAY_ALLOWED_IN_COMBAT);
+        assertTrue(FairPlayPolicy.DUMMY_ENTITY_ID_MAX < 0);
+        assertFalse(FairPlayPolicy.canStartDummyReplay(true));
+        assertTrue(FairPlayPolicy.canStartDummyReplay(false));
+    }
+
+    @Test
+    void dummyReplayStubEnforcesCombatLockoutAndDespawn() {
+        var controller = new NoOpDummyReplayController();
+        var locked = controller.toggleReplay("sample-diasmp-001", true);
+        assertFalse(locked.active());
+        assertTrue(locked.combatLockedOut());
+
+        var started = controller.toggleReplay("sample-diasmp-001", false);
+        assertTrue(started.active());
+        assertFalse(started.combatLockedOut());
+
+        var jumped = controller.jumpToNextTurningPoint();
+        assertEquals(1, jumped.turningPointIndex());
+
+        var despawned = controller.stopReplay(DummyReplayController.DespawnReason.DAMAGE_TAKEN);
+        assertFalse(despawned.active());
+        assertTrue(despawned.combatLockedOut());
+    }
+
+    @Test
+    void userFeedbackEnumHasEightStructuredLabels() {
+        assertEquals(8, UserFeedbackLabel.values().length);
+        assertEquals("INTENTIONAL_BAIT_WON_BACK", UserFeedbackLabel.INTENTIONAL_BAIT_WON_BACK.schemaId());
     }
 
     @Test
@@ -48,5 +80,6 @@ final class PhotonCoreContractTest {
         assertEquals(1, buffer.eventCount());
         assertEquals(1, buffer.snapshotEvents().get(0).seq());
         assertEquals(1.0f, Md3eTokens.easeOutExpressive(1.0f));
+        assertEquals(0xFFA78BFA, Md3eTokens.GRADE_WON_BACK_ACCENT);
     }
 }

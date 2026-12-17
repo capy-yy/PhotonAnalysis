@@ -28,9 +28,15 @@ These sources have asymmetric observability. A live local client measures its ow
    - World positions are rebased to fight-origin-relative `(dx, dy, dz)` so coordinates never leak base/spawn locations.
 4. **First-Class DiaSMP Event Taxonomy:**
    Explicitly model core combat (`ATTACK`, `HIT_CONFIRMED`, `KNOCKBACK`, `DAMAGE_TAKEN`, `SPRINT_RESET`, `CRIT_HIT`, `SHIELD_RAISE`, `SHIELD_DISABLE`, `REPOSITION`) alongside DiaSMP economy & utility events (`GAPPLE_EAT_START`, `GAPPLE_EAT_COMPLETE`, `GAPPLE_CANCEL`, `XP_BOTTLE_THROW`, `ARMOR_DURABILITY_SNAPSHOT`, `ARMOR_LOW_WARNING`, `ARMOR_BREAK`, `PEARL_THROW`, `PEARL_LAND`, `PEARL_COOLDOWN`, `COBWEB_PLACE`, `COBWEB_TRAPPED`, `COBWEB_ESCAPE`, `TOTEM_POP`, `RE_TOTEM_DELAY`).
+5. **Epistemic Client-Only Playback Cues (`fight.schema.json`):**
+   - `CombatEvent.playback_cue` optionally captures lightweight visual/audio cues (`attack_sound_cue` in `crit | strong | weak | knockback | no_damage`, `crit_particle`, `held_item_id`, `offhand_item_id`, `pose_flags`, `rotation`) wrapped in `Epistemic<T>` alongside compact `FightRecording.playback_keyframes`.
+   - Both the in-game client-only dummy replay (`mod/replay`) and web/future visualizers read the exact same canonical file without coercing absent sound/pose cues to synthetic defaults.
+6. **Two-Window Recovery & Ground-Truth Feedback (`analysis.schema.json`):**
+   - `GradedExchange.won_back` (`WonBackRecovery`) records `immediate_window_ms`, `recovery_window_ms`, `immediate_delta`, `recovery_delta`, `recovered_at_t_ms`, and `classification_tag: "recovered_trade"` so strategic baits/trades reclassify to `WON_BACK`.
+   - `AnalysisResult.user_feedback` stores structured 8-enum verification labels (`UserFeedbackLabel`) locally and optionally in anonymized exports without free-text PII.
 
 ## Consequences
 
-- Missing telemetry is never coerced to `0`.
+- Missing telemetry and unrecorded playback cues are never coerced to `0`.
 - Coaching cards (`Evidence -> Pattern -> Finding -> Correction`) must cite explicit `t_ms` timestamps and epistemic values rather than speculating about player intent.
 - Both live mod capture and offline replay decoders target one schema validated across Rust, TypeScript, Java, and Python.

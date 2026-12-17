@@ -1,7 +1,8 @@
 {
   "key.category.photonanalysis.general": "PhotonAnalysis",
-  "key.photonanalysis.open_review": "Open Post-Match Review",
-  "key.photonanalysis.open_history": "Open Fight History",
+  "key.photonanalysis.open_review": "Open Review & Fight History",
+  "key.photonanalysis.toggle_dummy_replay": "Toggle Client-Only Dummy Replay",
+  "key.photonanalysis.jump_turning_point": "Jump to Next Turning Point / Blunder",
   "screen.photonanalysis.review.title": "PhotonAnalysis — Post-Match Game Review",
   "screen.photonanalysis.history.title": "PhotonAnalysis — Local Fight History",
   "screen.photonanalysis.close": "Close Review"

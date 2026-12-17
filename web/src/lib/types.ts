@@ -23,9 +23,47 @@ export type MoveGrade =
   | 'GREAT'
   | 'BEST'
   | 'GOOD'
+  | 'WON_BACK'
   | 'INACCURACY'
   | 'MISTAKE'
   | 'BLUNDER';
+
+export type AttackSoundCue = 'crit' | 'strong' | 'weak' | 'knockback' | 'no_damage';
+
+export interface Rotation2D {
+  yaw: number;
+  pitch: number;
+  head_yaw: number;
+}
+
+export interface PoseFlags {
+  sprinting: boolean;
+  crouching: boolean;
+  swimming: boolean;
+  using_item: boolean;
+  swinging_arm: boolean;
+}
+
+export interface PlaybackCue {
+  attack_sound_cue?: Epistemic<AttackSoundCue> | null;
+  crit_particle?: Epistemic<boolean> | null;
+  held_item_id?: Epistemic<string> | null;
+  offhand_item_id?: Epistemic<string> | null;
+  pose_flags?: Epistemic<PoseFlags> | null;
+  rotation?: Epistemic<Rotation2D> | null;
+}
+
+export interface PlaybackKeyframe {
+  t_ms: number;
+  participants: Array<{
+    participant_id: string;
+    pos: Epistemic<{ dx: number; dy: number; dz: number }>;
+    rotation: Epistemic<Rotation2D>;
+    held_item_id: Epistemic<string>;
+    offhand_item_id: Epistemic<string>;
+    pose_flags: Epistemic<PoseFlags>;
+  }>;
+}
 
 export interface ModeCapabilities {
   fight_review: CapabilityLevel;
@@ -67,11 +105,13 @@ export interface FightRecording {
     target_id?: string | null;
     type: string;
     details: Record<string, unknown>;
+    playback_cue?: PlaybackCue | null;
   }>;
   snapshots: Array<{
     t_ms: number;
     participants: Array<Record<string, unknown>>;
   }>;
+  playback_keyframes?: PlaybackKeyframe[];
 }
 
 export interface EvalPoint {
@@ -89,6 +129,17 @@ export interface EvalPoint {
   };
 }
 
+export interface WonBackRecovery {
+  is_won_back: boolean;
+  immediate_window_ms: number;
+  recovery_window_ms: number;
+  immediate_delta: number;
+  recovery_delta: number;
+  recovered_at_t_ms?: number | null;
+  classification_tag?: 'recovered_trade' | null;
+  summary?: string | null;
+}
+
 export interface GradedExchange {
   id: string;
   t_ms: number;
@@ -101,6 +152,7 @@ export interface GradedExchange {
   event_seqs: number[];
   category: string;
   headline: string;
+  won_back?: WonBackRecovery | null;
 }
 
 export interface TurningPoint {
@@ -144,6 +196,24 @@ export interface ResourcePoint {
   totems: Epistemic<number>;
 }
 
+export type UserFeedbackLabel =
+  | 'ACCURATE'
+  | 'INTENTIONAL_BAIT_WON_BACK'
+  | 'MISSED_HIT'
+  | 'SPACING_ERROR'
+  | 'ARMOR_XP_TIMING'
+  | 'PEARL_COBWEB_ERROR'
+  | 'PING_DESYNC'
+  | 'FALSE_POSITIVE';
+
+export interface UserFeedbackEntry {
+  target_type: 'coaching_card' | 'graded_exchange' | 'turning_point';
+  target_id: string;
+  t_ms: number;
+  label: UserFeedbackLabel;
+  source_surface: 'web' | 'mod';
+}
+
 export interface AnalysisResult {
   schema_version: string;
   fight_id: string;
@@ -158,6 +228,7 @@ export interface AnalysisResult {
       great: number;
       best: number;
       good: number;
+      won_back: number;
       inaccuracy: number;
       mistake: number;
       blunder: number;
@@ -177,4 +248,5 @@ export interface AnalysisResult {
   turning_points: TurningPoint[];
   coaching_cards: CoachingCard[];
   resource_timeline: ResourcePoint[];
+  user_feedback: UserFeedbackEntry[];
 }

@@ -16,7 +16,8 @@
     "graded_exchanges",
     "turning_points",
     "coaching_cards",
-    "resource_timeline"
+    "resource_timeline",
+    "user_feedback"
   ],
   "properties": {
     "schema_version": { "const": "1.0.0" },
@@ -47,6 +48,10 @@
     "resource_timeline": {
       "type": "array",
       "items": { "$ref": "#/$defs/ResourcePoint" }
+    },
+    "user_feedback": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/UserFeedbackEntry" }
     }
   },
   "$defs": {
@@ -179,6 +184,7 @@
         "great",
         "best",
         "good",
+        "won_back",
         "inaccuracy",
         "mistake",
         "blunder"
@@ -188,6 +194,7 @@
         "great": { "type": "integer", "minimum": 0 },
         "best": { "type": "integer", "minimum": 0 },
         "good": { "type": "integer", "minimum": 0 },
+        "won_back": { "type": "integer", "minimum": 0 },
         "inaccuracy": { "type": "integer", "minimum": 0 },
         "mistake": { "type": "integer", "minimum": 0 },
         "blunder": { "type": "integer", "minimum": 0 }
@@ -272,10 +279,37 @@
         "GREAT",
         "BEST",
         "GOOD",
+        "WON_BACK",
         "INACCURACY",
         "MISTAKE",
         "BLUNDER"
       ]
+    },
+    "WonBackRecovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_won_back",
+        "immediate_window_ms",
+        "recovery_window_ms",
+        "immediate_delta",
+        "recovery_delta"
+      ],
+      "properties": {
+        "is_won_back": { "type": "boolean" },
+        "immediate_window_ms": { "type": "integer", "minimum": 0 },
+        "recovery_window_ms": { "type": "integer", "minimum": 0 },
+        "immediate_delta": { "type": "number" },
+        "recovery_delta": { "type": "number" },
+        "recovered_at_t_ms": { "type": ["integer", "null"], "minimum": 0 },
+        "classification_tag": {
+          "anyOf": [
+            { "const": "recovered_trade" },
+            { "type": "null" }
+          ]
+        },
+        "summary": { "type": ["string", "null"] }
+      }
     },
     "GradedExchange": {
       "type": "object",
@@ -307,7 +341,13 @@
           "items": { "type": "integer", "minimum": 1 }
         },
         "category": { "type": "string", "minLength": 1 },
-        "headline": { "type": "string", "minLength": 1 }
+        "headline": { "type": "string", "minLength": 1 },
+        "won_back": {
+          "anyOf": [
+            { "$ref": "#/$defs/WonBackRecovery" },
+            { "type": "null" }
+          ]
+        }
       }
     },
     "TurningPoint": {
@@ -412,6 +452,43 @@
         "pearls": { "$ref": "#/$defs/EpistemicInt" },
         "cobwebs": { "$ref": "#/$defs/EpistemicInt" },
         "totems": { "$ref": "#/$defs/EpistemicInt" }
+      }
+    },
+    "UserFeedbackLabel": {
+      "type": "string",
+      "enum": [
+        "ACCURATE",
+        "INTENTIONAL_BAIT_WON_BACK",
+        "MISSED_HIT",
+        "SPACING_ERROR",
+        "ARMOR_XP_TIMING",
+        "PEARL_COBWEB_ERROR",
+        "PING_DESYNC",
+        "FALSE_POSITIVE"
+      ]
+    },
+    "UserFeedbackEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_type",
+        "target_id",
+        "t_ms",
+        "label",
+        "source_surface"
+      ],
+      "properties": {
+        "target_type": {
+          "type": "string",
+          "enum": ["coaching_card", "graded_exchange", "turning_point"]
+        },
+        "target_id": { "type": "string", "minLength": 1 },
+        "t_ms": { "type": "integer", "minimum": 0 },
+        "label": { "$ref": "#/$defs/UserFeedbackLabel" },
+        "source_surface": {
+          "type": "string",
+          "enum": ["web", "mod"]
+        }
       }
     }
   }
